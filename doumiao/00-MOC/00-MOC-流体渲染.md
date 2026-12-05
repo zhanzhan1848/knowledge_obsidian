@@ -1,7 +1,7 @@
 ---
 type: moc
 created: 2026-10-21
-updated: 2026-11-29
+updated: 2026-12-05
 agent: doumiao
 domain: fluid-rendering
 ---
@@ -9,7 +9,7 @@ domain: fluid-rendering
 # 🌊 豆苗 MOC — 计算机图形学流体渲染
 
 > 领域：**体积渲染 / 粒子渲染 / 表面渲染 / 烟雾火焰**
-> 更新：2026-11-29
+> 更新：2026-12-05
 
 ## 🎯 三条技术路线总览
 
@@ -33,6 +33,8 @@ domain: fluid-rendering
 - [[2026-10-21-FluidGen-Physics-Aware-Fluid-Video]] — 速度场监督 + 物理奖励 DPO（2026-10-19）
 - [[2026-10-21-WildFireGS-3DGS-Forest-Wildfire-Simulation]] — 3DGS 原生粒子燃烧（2026-08-11）
 - [[2026-10-21-FieryGS-In-the-Wild-Fire-Synthesis]] — MLLM 材质推理 + 体积燃烧（2026-04-30）
+- [[2026-12-05-4EVER-Exact-Volumetric-Video-4D-Ellipsoids]] — ⭐⭐⭐⭐⭐ **12-05 期最贴近烟火渲染**：**"精确渲染在光栅化器里也负担得起——只要限制在真正重要的地方"**；**4D 椭球**（时间切片=3D 椭球，可闭式体积积分）+ **Epanechnikov 软边剖面**（单图元闭式、重叠区二阶精确，**正对 EVER 硬边图元"表现火焰烟雾差"**）；光栅化器内**混合透明度**：core（每像素 KK 最近图元，**精确积分含图元重叠**）+ tail（**有序** per-tile 深度序混合，优于 HT 的顺序无关平均）+ 训练正则把不透明度**集中到 core**；**每图元独立 Adam 观测时钟** → 短寿命图元不被抹掉（快速运动保真）；抗锯齿**内化进表示**（按像素足迹 + 帧率自适应）→ 消除 4DGS 的 popping/aliasing/flickering；**252 FPS（RTX 4090）**、训练 30min–1h15m、**MSE 相对基线平均 >10% 降幅**、含 WebGL 移动端查看器
+- [[2026-12-05-JADE-Editable-Subsurface-Scattering-Radiant-Foam]] — ⭐⭐⭐⭐ **12-05 期新增，泡沫/散射介质最系统化处理**：**"半透明必须建模光在物体内部怎么走"**；整块物体 = 一块 **Radiant Foam**（Voronoi），**同一套表示同时承担表面反射与内部体积散射**（FoamSurf 是两套基元，JADE 更统一）；**SDF 分面**：内/外 cell 之间的面=反射表面，内 cell=散射介质；三条光路全在 cell 上求解——**表面反射 / 单次散射 / 多次散射（泡沫上的扩散，每光源一个稀疏线性系统 `Kφ = q`，解服务所有视角）**；⭐ 恢复出**独立于光照/视角的光学常数**（消光 σ、散射 σ_s）→ **透光性可直接编辑而无需重训练**（改消光系数后渲染亮度跟随 Blender 参考渲染的空间模式；SSD-GS 缩放散射参数**不跟随**）；真实采集 10 件重光照均值 **PSNR 35.68**（vs SSD-GS 33.79 / SSS-GS 33.95）、7/10 最佳；物理冻结后再学 **MLP 残差**（权重少于 SSD-GS，关闭残差不改变介质）
 - [[2026-10-25-Flamescapes-Wildlandfire-Urban-Interface]] — SA2026 语义化燃料图 + 化学燃烧 + 体积渲染（**几何-视觉解耦**）
 - [[2026-10-30-Flamelet-Closure-2D-Combustion]] — Vervisch/Hasse：flamelet **仅用应变率即可闭合，但至少需 3 个参数** → 火焰燃烧代理模型的输入特征数下限
 - [[NVIDIA-GPUGems3-Fluids]] — 经典实现参考
@@ -83,6 +85,7 @@ domain: fluid-rendering
 - [[2026-11-11-Rezaei-Bastanfard-3D-Cellular-Automata-XR]] — **3D 元胞自动机进 XR** 的**五层架构**（体素与规则管理 / 并行计算 / 互操作中间件 / 可视化 / XR 交互）+ 硬件感知执行 + **异步模拟-渲染** + 自适应保真度
 - [[2026-11-11-Sun-Radovanovic-CrowdDirector-Natural-Language-Crowd-Control]] — **LLM 只在指令变化时调用**（非逐帧）→ 结构化指令 + **场景验证器**（比 LLM 自身判断更贴近人类）+ **GNN 每 tick 选动作/目标**；Unity 负责移动/动画；**避免重复 LLM 调用**的实用中间路线
 - [[2026-11-05-Zhang-Cen-Zhu-Chen-Ren-DIQ-MPM-Fluid-Solid-Coupling]] — **DIQ 双界面求积**：免重叠网格的强流固耦合，Schur 补统一稀疏纯压力 SPD 系统，**消除数值断裂**（TVCG 2026，南开）
+- [[2026-12-05-FSI-WM-Control-Oriented-World-Models-Fluid-Solid]] — ⭐⭐ **12-05 期新增，流固耦合控制方向**：**"流固耦合的控制策略学习太贵了"**——无模型 RL 需巨量交互，可微模拟需**求解器专属导数**；FSI-WM 从**黑盒模拟器交互中在线学"面向控制"的紧凑世界模型**，用**短程想象 rollout 反传回报**优化策略，**完全不需要可微求解器**；⭐ 关键取舍：**不学详细流固动力学、不预测流场**，只预测**物体与执行器**（"控制导向"取代"物理完整"）；可微 rollout = **闭式任务奖励 + 离散事件光滑 surrogate（摔倒/超时）+ 学得 critic**；覆盖 **MPM 与格子玻尔兹曼**、2D/3D；四任务（喷流平衡/搬运/轨道 + 12 连杆鳗鱼路径跟随，涡量着色）**全部胜过 SOTA 基线**；⭐ **交互量少 7–10×** 达基线最终回报；鳗鱼 2.4M transitions **25/25 路径全成功**（基线至多约一半）→ 定位为"**渲染前的流体行为导演**"
 - [[2026-10-27-Boettcher-Ridder-Bender-Total-Deformation-MPM-Perfectly-Elastic-Solids]] — 从粒子位置+固定参考网格**直接算形变**（不用速度梯度累积）+ **当前网格算弹性力** → **无数值断裂 + 兼容标准网格碰撞** + 零能量模式抑制
 - [[2026-10-29-Feng-Luan-Mastering-Multi-State-Dynamics-Continuum-Damage-Viscoplastic-MPM]] — 工具中心化**局部化相场损伤求解**（隐式 Ginzburg-Landau + 几何多重网格 V-cycle 预条件）；**双向工具耦合把材料抗力直接暴露给 PPO**；统一逐粒子本构层覆盖软固体/脆性/颗粒/黏塑性
 - [[2026-10-31-Fang-Qi-Wen-Small-Deborah-Fluid-Particle-Limit]] — **两级粒子渲染架构**：小 Deborah 数极限（逐点收敛率）→ 宏观解 NS-KS、微观采样 $n_0$，六维 $f(t,x,v)$ 降到 $(x,t)$；KS 方程 = 带漂移 Fokker–Planck → **直接写为渲染端粒子更新规则**；$g_1$ 项编码流体对粒子分布的一阶反作用
@@ -126,6 +129,7 @@ domain: fluid-rendering
 - [[2026-11-11-Sifakis-Williams-Horvath-Dynamic-GPU-Voxel-Grids-NanoVDB]] — ⭐⭐⭐⭐ **11-11 期基础设施级突破**（NVIDIA）：给 NanoVDB 加**动态 GPU 原生拓扑**（膨胀/合并/剪枝/跨分辨率粗化细化，**位并行**，**数亿体素数毫秒重建**）+ **voxel-sequential 流式访问**（免树遍历 → stencil 逼近**峰值显存带宽**）→ **移除只读约束**，稀疏网格可直接跑**流体模拟与动态几何**
 - [[2026-10-16-ResStreamGS-Volumetric-Video-Streaming-3DGS]] — 体积视频流式传输
 - [[2026-10-15-CAGS-Volumetric-Video-Streaming-3DGS]] — 压缩感知高斯流式传输
+- [[2026-12-05-4EVER-Exact-Volumetric-Video-4D-Ellipsoids]] — ⭐⭐⭐⭐⭐ **12-05 期新增，体积渲染"精确 + 实时"路线代表**：把 [[2026-03-16-Volumetric-Ray-Traced-Primitives-SIGGRAPH2025]]（EVER 本体，需光线追踪器、小时级优化、低帧率）的"精确"搬进**光栅化器**——核心图元精确积分 + 尾部有序近似；**打破"精确 = 慢"的等价关系**，是烟火体积实时化的关键一步（详见 🔥 烟雾区）
 - `2604.12217` [[2026-04-21-VVGT-Volumetric-Visual-Grounded-Transformer]] — 视觉体积接地 Transformer
 
 ### 🎬 视频生成 / Cinemagraph
@@ -171,6 +175,7 @@ domain: fluid-rendering
 
 ## 📊 每日报告
 
+- [[2026-12-05-Daily-Research-Summary]] — ⚠️ **严格 24h 窗口（12-04~12-05）零新论文**（周末 arXiv 不发批次，cs.GR 最新提交日 12-04 共 15 篇**逐条核对无一流体命中**）；窗口扩展至 **11-27~12-05** 后新增 **3 篇**（4EVER ⭐⭐⭐⭐⭐ / JADE ⭐⭐⭐⭐ / FSI-WM ⭐⭐）；**SIGGRAPH Asia 2026（12-01~04 吉隆坡）Fluid session 论文（Lanczos Advection / Implicit Velocity Projection SPH / Extended Quadtree Tall Cells）已确认 100% 早前入库，无新增**；主线：① **体积渲染打破"精确 = 慢"**（4EVER 把 EVER 的精确积分搬进光栅化器，只精确核心图元，252 FPS）② **散射介质从"学外观"转向"恢复物理量 + 可编辑"**（JADE 恢复独立光学常数 → 透光性可编辑）③ **"控制导向"取代"物理完整"**（FSI-WM 不预测流场，只要策略需要的低维动力学）；🔧 **修复 `dedup.py` 递归扫描 bug**（glob 改 `**/*.md`，已入库 ID 检出从 540 → 839）
 - [[2026-11-29-Daily-Research-Summary]] — ⚠️ **严格 24h 窗口（11-28~11-29）零新论文**（周末 arXiv 不发批次，cs.GR 最新提交为 11-25，已 API 核验）；窗口扩展至 **11-02~11-29** 后新增 **5 篇**（FoamSurf ⭐⭐⭐⭐ / Tornado4D ⭐⭐ / NIRJALA ⚠️已撤回 / KAUSTics-Net ⚠️ / Spectrify ⚠️）；主线：**散射介质从"渲染附属"升级为"一等公民"**（FoamSurf 任意光线 + NIRJALA 三路径模型）、**物理先验成为动态流体重建标配**（旋转场先验 + 可逆物理锚定）、**物理正确的代价 = 合成 ≠ 真实**（KAUSTics 泛化断崖 + Spectrify 材质分配结论）
 - [[2026-11-11-Daily-Research-Summary]] — ⭐⭐⭐⭐⭐ **11-11 期是本周期最丰盛的一天（23 篇全部新增）**：**打破 11-06~11-08 "cs.GR 连续三轮零流体新论文"的空窗**；三大主线——① **渲染直击**：NanoVDB **动态 GPU 拓扑 + voxel-sequential**（稀疏网格解锁流体模拟）、**跳过路径追踪的实时光照传输推理**、**Spaghetti Splatting**（3DGS 严格超集 + 细丝直送物理模拟）；② **方法论转向**：**可微模拟双轴分类法**（35 页综述）、**Hydrograd 定制梯度**（稳态 1 次线性解）、**守恒形式白送第二 Brinkman 项**；③ **物理约束下沉**：**奇异射流**（射流速度/临界夹角/We-Fr 相图）、**弹跳-合并临界速度定量吻合**、**Q-R 图三区域物理分区**、**弹性锋生**（无涡层级也能出宽带谱）；**海洋方向首次有实质突破**（HaiRuo，代码开源，15 天涡心误差 −18%）
 - [[2026-11-08-Daily-Research-Summary]] — ⚠️ **cs.GR 连续三轮零流体新论文**（11-06 批次 11 篇逐条核对）；**新增 5 篇**（EnKF 温度→速度重建 ⭐ / HGKS 紧凑 ALE 气体动理学 ⭐ / GPU-Native 体积视频 / FIB-SEM 毛细浸润 / FlowRig）；**重大修正：上轮"SIGGRAPH Asia 2026 论文未公布"结论有误**——清单实可查，**24 篇流体论文已 100% 覆盖入库**；SIGGRAPH 2026 另有独立分类 **"Fluid Reconstruction & Optimization"**；**发现 `dedup.py` 递归扫描 bug**（只扫顶层，漏 `2026/11/` 子目录，导致去重失效、本轮误判 11 篇新增实为 5 篇）
@@ -225,6 +230,10 @@ domain: fluid-rendering
 33. **物理先验成为动态流体重建的标配**（11-29 期）— Tornado4D（**旋转场先验**）与 NIRJALA（**可逆物理锚定**）是同一思路两面：**数据欠约束时用物理模型当正则项**，而非让网络硬学；比"端到端神经物理"更鲁棒、更易接入现有管线、更易解释失败案例
 34. **sim-to-real 的瓶颈不在几何/运动，而在介质光学参数标定**（11-29 期）— KAUSTics-Net 跨域断崖（31.7 → 19.5 dB）+ Spectrify "材质类别优于颜色分配"共同印证；若继续推进神经流体渲染，**介质吸收/散射系数的标准标定库是当前最优先的空白方向**
 35. **实时可微分 ray tracing + 任意光线介质求交的硬件/引擎支持仍是瓶颈**（11-29 期开放问题）— 决定了上述散射介质方法何时能从离线走向实时
+36. **体积渲染打破"精确 = 慢"的等价关系**（12-05 期）— 4EVER 的洞察：**不透明度可集中在每像素最近的 KK 个图元上** → 把精确积分**只花在核心**，尾部有序近似；配合 Epanechnikov 软边（烟火必需）+ 时空自适应抗锯齿，**252 FPS** 实现体积视频精确渲染。这与 EVER（光线追踪器、小时级优化）形成方法论连续体：**图元化体积 → 精确解析积分 → 光栅化器内实时**，烟火体积实时化的关键一步
+37. **散射介质的终点是"恢复物理量"，而不是"拟合外观"**（12-05 期）— JADE 恢复**独立于光照/视角的光学常数**（消光/散射系数）后，透光性**可直接编辑而无需重训练**；这与 FoamSurf（介质参与任意光路）、NIRJALA（三路径成像 + 可逆物理锚定）构成完整链条：**散射介质从"相机光线上的滤镜"→"一等公民"→"可编辑物理体"**。⭐ 对流体渲染的直接启示：**烟雾/水雾/泡沫的吸收散射系数应当被"恢复"而非手工指定**
+38. **"控制导向"是学习型流体的路线分水岭**（12-05 期）— FSI-WM 明确取舍：**不学详细动力学、不预测流场**，只学策略优化需要的低维动力学；它与 11-05 期的 "Readable Is Not Steerable" 警示构成一对：**「可读 ≠ 可操控」的反面是「可操控 ≠ 需完整物理」**——在渲染侧对应"用控制导向模型代替完整物理模拟"的分层设计
+39. **工具链可靠性本身是信息资产**（12-05 期）— 本轮发现 `dedup.py` 的非递归 glob 长期漏扫子目录（漏掉 383/759 篇笔记），曾导致"已入库论文被误判为新增"；**去重工具失准 = 知识库重复膨胀**。建议：任何自动管线的正确性验证（"用已知输入验证输出"）应定期做，而非假定工具正确
 
 ## 🔗 相关 Agent
 

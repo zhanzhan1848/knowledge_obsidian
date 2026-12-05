@@ -35,7 +35,9 @@ def collect_known_ids(papers_dir):
     seen = set()
     if not os.path.isdir(papers_dir):
         return seen
-    for path in glob.glob(os.path.join(papers_dir, '*.md')):
+    # NOTE: 递归扫描。知识库按年月分子目录存放笔记（如 01-Papers/2026/11/），
+    # 非递归 glob 会漏掉全部子目录（2026-12-05 发现）。
+    for path in glob.glob(os.path.join(papers_dir, '**', '*.md'), recursive=True):
         try:
             with open(path, encoding='utf-8', errors='ignore') as fh:
                 text = fh.read()
