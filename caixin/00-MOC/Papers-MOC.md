@@ -1,7 +1,7 @@
 # 论文索引 (Papers MOC) — 菜心 / 流体力学
 
-> 知识库：`~/knowledge-vault/caixin/01-Papers/` | 最近更新：2026-12-04
-> 搜索源：arXiv **列表页** `arxiv.org/list/<cat>/new`（⚠️ `cs.FL` 是形式语言分类，与流体无关，**已连续 6 轮确认为误标，建议从配置移除**）
+> 知识库：`~/knowledge-vault/caixin/01-Papers/` | 最近更新：2026-12-08
+> 搜索源：arXiv **列表页** `arxiv.org/list/<cat>/new`（⚠️ `cs.FL` 是形式语言分类，与流体无关，**已连续 7 轮确认为误标（2026-12-08 复核：4 篇全为形式语言理论），建议从配置移除**）
 > ⚠️ **检索路径**：必须用**列表页**判定最新批次；`export.arxiv.org` API 的 `published` 字段**滞后一天**，单用 API 会漏收整批论文（2026-11-01 已修正）
 > 🟢 **建议加入 `math.NA`**（2026-11-07 命中 6 篇，质量最高）；`physics.comp-ph`/`cs.CE`/`math-ph` 亦有稳定高质量命中
 > 🔧 **去重必须固化**（2026-11-08 发现；2026-12-04 复核：本轮 10 篇与已有 1151 篇 ID 无重叠）：周末 arXiv 不发批次，连续多轮候选池重叠（11-06 收 24 / 11-07 收 12 / 11-08 初筛 30 → 仅 9 新增）；建笔记前须先扫 `01-Papers/` 建 arXiv ID 集合比对
@@ -9,6 +9,90 @@
 ---
 
 ## 2026-12
+
+### 2026-12-08（本次收录：**63 篇**，批次 Tue 8 Dec 2026）
+
+> 本轮 arXiv 最新批次为 **2026-12-08**（10 个分类的 new + cross 公告页确认，候选池 **400** 个唯一 ID）。与已有 **1736** 篇比对，**arXiv ID 无重叠**。
+> 📌 本轮 `cs.FL` 命中 4 篇，**全部为形式语言理论**（Petri 网、3-VASS 可达性、一维元胞自动机时间对称性、Post 对应问题），**连续第 7 轮确认为误标** —— 本轮已全部剔除，`cs.FL` 建议正式从配置移除。
+
+**⭐⭐⭐⭐⭐ LBM / 格子玻尔兹曼（谱结构问题被正面攻克）**
+- [[2026-12-08-arXiv-2612.11195-Spectral-limitations-of-stiff-Darcy-forcing-in-TRT]] — **刚性 Darcy 拖曳的谱限制**：证明标准压力平衡 + 精确 Darcy 迁移率在同类修正下**与**均匀几何阻尼刚性模态**互斥**（定理级）；均匀动量因子 → $-1$ 而交错 Nyquist 模态 → $+1$；Nyquist 残差 = 均匀残差的 $2D_p/\eta$ 倍；补救 = **精确指数弛豫**（$e^{-z}$）+ **压力相容平衡** $\eta=c_s^2\,2\tanh(z/2)/z$（精确恢复迁移率，阻尼两刚性分支）；Guo 方案 $z=200$ 突然启动面通量误差 **$+94\%$ ~ $-88\%$ 振荡**；渗透率跳跃需守恒链接传递；**代码已公开**（zenodo 10.5281/zenodo.24861866）；投稿 JCP ⭐⭐⭐⭐⭐
+- [[2026-12-08-arXiv-2612.10877-Curvilinear-Lattice-Boltzmann-Method-on-Uniform-and-Wall]] — **曲线坐标 + 壁面聚集 LBM**：度量高斯 D3Q27 累积量格式，**无插值精确流式**；两速率混合应力修正（度量各向同性 → 二阶矩源项 / 偏量 → 剪切松弛时间），**壁面净法向缺陷通量为零**；**冻结基底特征值分析**给出 $(a,\tau_b)$ 稳定性图：均匀网格 $\tau_{b,c}=0.74670$、聚集网格 $\tau_{b,c}=0.95362$，固定 $\tau_b=0.6$ 时 $a>0.04096$ 即失稳 —— **降低 $\tau_b$ 反而可能更不稳定**；失稳模态 **98.24%** 能量集中于内壁前两格（波长 2.069 方位格，近 Nyquist）= 数值模态非物理；同等分辨率下误差低于 Filippova-Hänel / Mei-Luo-Shyy / Bouzidi（**2.08~2.21×** 差距）；**无需质量修复**；$Re=4000$ 三维 Taylor-Couette 转捩 ⭐⭐⭐⭐⭐
+
+**⭐⭐⭐⭐⭐ 高阶有限元 / DG（结构保持）**
+- [[2026-12-08-arXiv-2612.09917-A-pressure-equilibrium-preserving-discontinuous-Galerkin]]]] — **跨临界实流体保压力平衡 DG**：扩展 Klein 定理 → 两状态**平行但不同的等压线切向 ⇒ 排除任意阶局部守恒节点 DG 的精确压力平衡**（定理级「不可能」）；解法 = **独立推进压力与总能量**（放松「压力由守恒量恢复」）；单值通量保质量/动量/总能量；**节点级双通量残差**保均匀压力与均匀速度；实流体 Grüneisen 系数耦合粘性加热与热传导到压力；单元内重分布保能量积分（仅留单一能量密度偏移）；Peng-Robinson 氮气保压力平衡到**舍入精度**，光滑剖面高阶空间收敛 + 无粘压力子系统**三阶时间精度**；密度比 **20** 的低温射流在 **>13 个流通时间**后维持剪切层卷起 ⭐⭐⭐⭐⭐
+- [[2026-12-08-arXiv-2612.09711-A-comparison-of-four-variants-of-staggered-semi-implicit]]]] — **四种交错半隐式 CG-DG 变体统一代码对比**（V1/V2 交错在 Ansatz 空间，V3/V4 交错在网格上；非结构三角网格；任意空间阶）：**全离散层面**推导压力系统 → 速度离散精确无散 + 弱可压**渐近保持**（固定网格步长亦然）；相容离散 nabla → 磁场精确无散、固体极限畸变场精确无旋；**动能守恒只有 V2 在周期网格上成立**，V1/V3/V4 需 **EMAC 形式**（V3 强制要求）⭐⭐⭐⭐⭐
+- [[2026-12-08-arXiv-2612.09886-Optimization-based-invariant-preservation-in-high-order]]]] — **基于优化的不变量保持**（隐-显式 LDG，gKdV）：把质量/能量/Hamilton 量守恒写成约束最小化；**闭式质量-能量修正保空间逼近阶**（不降阶）；Davis-Yin 分裂（DYS）保质量-Hamilton 量；ADMM 保三不变量；**长时积分显著减缓波幅衰减**；闭式修正仅 **+5% CPU**；**每隔若干步修正一次**即可恢复守恒（成本旋钮）⭐⭐⭐⭐
+- [[2026-12-08-arXiv-2612.08743-A-polynomial-corrected-shifted-boundary-method-for-fully]]]] — **非贴合高阶势流 WSI**：多项式修正移位边界 + 谱元，**自由面/海床/全浸或部分浸没结构嵌入笛卡尔背景网格、随运动无重网格**；Nitsche-mortaring 非共形局部细化；体积分数准则单元选择 + 高阶基最优搭配；**Lagrangian 加速度势平滑力**（消除单元启停的虚假力振荡）；波浪-结构相互作用全套验证（含浅化与穿浪驳船）⭐⭐⭐⭐
+
+**⭐⭐⭐⭐⭐ NS 正则性 / 奇异性（路线已转向「物理定位 + 构造性修正」）**
+- [[2026-12-08-arXiv-2612.08050-Where-Navier-Stokes-singularities-live-and-a-minimal]] — **从物质尺度定位 NS 奇异性**：无外力奇异性把局部 Weissenberg 数 $\mathrm{Wi}=\tau_M\dot\gamma$ 推到无界，**最后一个松弛时间内速度达等温声速、粘性长度达平均自由程**；构造性修正唯一新参数 $\tau_M$；**动理学只在 $\mathrm{Wi}<0.47$ 收敛** ⇒ $\mathrm{Wi}\gtrsim1$ 无修正由分子物理固定；最简为 Ladyzhenskaya 型 $\nu(1+\tau_M^2\dot\gamma^2)$（全局正则性经典），另有动理学符号变体；分形 Burgers 与二进级联中饱和在 $\mathrm{Wi}\sim1\sim10$（峰值与分辨率无关）；Taylor-Green 涡差异 $\approx 11\tau^2$ ⭐⭐⭐⭐⭐
+- [[2026-12-08-arXiv-2612.09131-Recent-AI-Constructions-of-Navier-Stokes-Singularities]]]] — **经典涡动力学视角解读 AI 奇异性构造**：Burgers 涡 → 动力学拉伸涡 → 奇异应变的演进路径；**在全局有限能量流中嵌入奇异动力学的根本困难**；三个特征（轴对称核各向异性集中 / 速度无界但空间快速收缩 / 非轴对称振荡输运动量）；**「速度与外力被同时设计」的逆问题视角**；对照 Alpöge–Buckmaster 无外力构造（计算机辅助 + 离散自相似性）⭐⭐⭐⭐⭐
+- [[2026-12-08-arXiv-2612.09214-The-Navier-Stokes-equations-are-chaotic]] — **NS 确实混沌（计算机辅助证明）**：Poincaré 同伦场景；验证双曲周期轨 + 不稳定 Floquet 特征对 + 局部不稳定流形参数化 + **横截同伦连接**；**稳定化强制方法**（近似伴随 Floquet 函数 + 严格有界残差 → 逆估计 → Newton-Kantorovich）；逆估计被**重用于**不稳定丛/流形/连接轨；**无需严格积分**（高效）；二维 Kolmogorov 强迫（波数 4，$\nu=0.038$）证明存在横截花丛（敏感依赖 + 无穷多周期/非周期轨 + 正熵）；对每个 $d\ge3$ 证明一族显式光滑定常强迫的混沌 ⭐⭐⭐⭐⭐
+
+**⭐⭐⭐⭐ 湍流建模 / 机器学习（符号支 vs 黑箱支）**
+- [[2026-12-08-arXiv-2612.10832-Kolmogorov-Arnold-networks-for-RANS-turbulence-modeling-A]]]] — **KAN 后验训练 → 闭式修正**：三阶段（后验伴随训练 / 模型压缩 / 符号提取）；作用于 $k$-$\omega$ SST 的 **TKE 生成项**，**仅两个流动不变量**作输入；一个参数化周期地形训练 + 四个未见陡度地形评估，$Re=5600$；最终符号模型 = **三个单变量函数 + 11 个系数**，在未见几何给出与原 KAN 几乎相同预测；与同流程 NN 相当；**最陡地形精度下降** ⭐⭐⭐⭐
+- [[2026-12-08-arXiv-2612.09393-An-elliptic-blending-Reynolds-stress-model-with-a-regular]]]] — **$\omega_0$-EBRSM**：用正则尺度变量 $\omega_0$ 取代 $\varepsilon$ → **所有湍流变量在固壁归零**（去掉 TKE 近壁耦合刚度与二次缓冲层源项）；单参数指数截止壁距映射 + 局部运动粘度 → 精确恢复粘性底层耗散极限；相对 SSG/LRR-$\omega$ **消除近壁网格敏感性**；相对 $\varepsilon$-EBRSM 细网格迭代稳定性提升、冷却超音速壁壁面摩擦漂移更小；八个标准/分离/高马赫算例 ⭐⭐⭐⭐
+- [[2026-12-08-arXiv-2612.09591-Improving-an-Explicit-Algebraic-Reynolds-Stress-Model]]]] — **EARSM-PINN-NN**：底层为 $k$-$\omega$-PINN-NN；NN 仅两个输入（总剪切应力 $\tau_{tot}$、湍流粘度 $\nu_t$，按 $u_\tau$ 与壁距归一化）；$Re_\tau=10\,000$ 通道流训练 → 预测 $Re_\tau=550/5200/10000$、平板 $Re_\theta\in[2500,4500]$、二维 hill；**显著优于 Low-Re EARSM**；Python CFD + PINN/NN 脚本**全开源** ⭐⭐⭐⭐
+- [[2026-12-08-arXiv-2612.08344-Accelerating-adjoint-based-sensitivity-analysis-of]]]] — **混沌流伴随敏感度加速**：稳定化推进法需先算伴随不稳定子空间；本文混合稳定化推进 + NILSS（少数模态走最小二乘、其余走推进）；**缩小 KKT 系统**同时保精度；成本：推进 $\mathcal{O}(Kn_u^2)$ vs NILSS $\mathcal{O}(4N_{iter}Kn_u^2)$；一维混沌 PDE + 三维圆柱湍流算例 ⭐⭐⭐⭐
+- [[2026-12-08-arXiv-2612.09377-Geometry-Conditioned-Anchored-Branched-Transformers-for]]]] — **管道流 AB-UPT 多场代理**：632 算例（631 支持多场，527/52/52 划分，20 通道）；冻结压力-速度双专家 + 锚点 Transolver 切片注意力 + GNOT 几何专家；**作者明确声明非 CFD 替代方案**：15 个附加场仅 **6 优于**组成模型、2 持平、7 更差；融合 $R^2$ 密度 0.974 / 壁距 0.867 / 湍流粘度 0.698，**Y 速度仅 0.254**；壁面剪切 Z 与摩擦系数**负分**；需分组留出与模块消融 ⭐⭐⭐⭐
+- [[2026-12-08-arXiv-2612.08616-SuspensionNet-Inferring-Hidden-Concentration-and-Stress]]]] — **SuspensionNet（PINN）**：双网络（速度 + 浓度）+ 修正悬浮液平衡模型联合约束；血液流应用（红细胞比容 = 颗粒体积分数）；局部浓度被隐去时浓度重建误差 **0.30%~5.28%**；壁面提升指数误差 **0.027%~0.524%**；60 次噪声实验（达信号标准差 10%）仍亚百分之一；瞬态（压力斜坡/脉动）浓度误差 2.34% / 1.89% ⭐⭐⭐⭐
+- [[2026-12-08-arXiv-2612.09171-Quantum-inspired-symbolic-regression-of-flapping-foil]]]] — **三段式通用定律发现**：SR 只提候选 → **量子启发进化算法（QIEA）**在跨实验室评分 + 物理约束下选项 → **QUBO 精确固定常数**；1776 个推力值 / 11 个实验室 / $Re=500\sim4\times10^4$；设计数据上**精确复现** Garrick 与 Gordillo 公式（纯 SR 不能）；20/20 次运行落在穷举最优一个标准误内，**只评估 0.27% 候选**；$C_T=s\,C_T^G-C_{D0}-2\langle\sin^2\theta\rangle$（$s=0.75$ 最鲁棒）；Nektar++ 2D 验证 $s=0.72\pm0.03$，**$s$ 随 Re 从 0.44 ($Re{=}500$) 升到 0.83 ($Re{=}32\,000$)**；3D 展向差 <0.4% ⭐⭐⭐⭐
+
+**⭐⭐⭐⭐ 降阶模型 / 能量收支**
+- [[2026-12-08-arXiv-2612.10711-Operator-inference-reduced-order-model-for-two-phase-free]]]] — **VOF 双相自由面流算子推断 ROM**：密度/粘度对体积分数**仿射** ⇒ 连续方程在体积分数与速度上是**至多三次多项式** ⇒ ROM 结构可由原方程直接导出（线性+二次+三次项耦合）；三次项致未知系数远超样本数 → **对偶形式**求解（规模只依赖快照数）；olaFlow 快照训练，参数化二维波浪水槽 + 含桩三维波浪池；插值误差小，**加速 2~4 个数量级** ⭐⭐⭐⭐
+- [[2026-12-08-arXiv-2612.09523-Energy-conservation-and-wave-decay-transfers-in-an]]]] — **Eulerian-Doppler 波流模型精确局地能量守恒**：能量密度 = 流能 + 本征波能 + **相互作用能 $I_E=\mathbf{u}\cdot\mathbf{p}$**；波衰减损失的能量按 **$\sigma-\mathbf{k}\cdot\mathbf{s}$**（非完整 $\sigma$）分给未解析运动；相互作用能还使力做功 = **Lagrangian 流 $\mathbf{v}=\mathbf{u}+\mathbf{s}$** 形式 ⇒ **可作波流模型能量收支审计工具** ⭐⭐⭐⭐
+
+**⭐⭐⭐⭐ 浅水 / 形态动力学 / 波浪**
+- [[2026-12-08-arXiv-2612.11443-A-hierarchical-linearised-Riemann-solver-for-the-shallow]]]] — **分层线性化 Riemann 求解器**：按水动力学/形态动力学**波速层级**组织；界面先解固定床浅水 Riemann 问题选状态 → 线性化全耦合系统 → 仅用线性化特征值解线性问题 → 路径守恒涨落 + **通量形式精确求值** ⇒ **水与泥沙守恒到机器精度**；静水重构 ⇒ **保静湖**；容纳一般底载闭合（含阈值）；泥沙输运消失时退化为固定床浅水；二维光滑基准 **二阶同等床面精度、算时少约 40%**（对比最快的 DOT 实现）⭐⭐⭐⭐
+
+**⭐⭐⭐⭐ 燃烧 / 爆轰**
+- [[2026-12-08-arXiv-2612.08497-Morphology-of-Three-Dimensional-Wedge-and-Cone-induced]]]] — **3D 氢-空气斜激爆轰形态**：AMReX-Combustion **PeleC** + AMR + **9 组分 21 反应**；楔形与锥形均呈**五区**（贴附斜激波 OSW / 平滑 ZN-D 型 ODW / 拟胞区 / 不规则胞区 / 规则胞区）；右行横波区分三边拟胞与四边以上不规则胞；$t=3.5\ \mu$s 时楔形 OSW 短约 4 倍（0.08 vs 0.32 cm）、ODW 角更陡（$25.12^\circ$ vs $10.0^\circ$）、爆轰后温度高约 200 K、峰值体积热释放率高 3 倍 ⭐⭐⭐⭐
+- [[2026-12-08-arXiv-2612.08830-Speed-selection-of-Chapman-Jouguet-and-overdriven]]]] — **CJ / 弱过驱动爆轰速度选择**：Rayleigh 线在 CJ 点与 Hugoniot **相切** ⇒ 激波面**只在二阶过驱动**、声速点二阶丢失；两时间尺度 + 两尾流区（内区 $\varepsilon\lambda$ 受迫 Burgers，外区 $\lambda$ 延迟线平均化 + 互相关源 Burgers，Hamilton 特征线）；长期 CJ 态 = 通过势能全局极大点的**分界轨**；临界过驱动 $\sim\varepsilon^2$ 以下速度严格 = CJ 速度；燃料涨落**先减速后加速**（$\tfrac{3}{32}\mu^3\varepsilon^2R(0)$）⭐⭐⭐⭐
+- [[2026-12-08-arXiv-2612.08950-Impulse-response-of-a-laminar-conical-flame-with-fully]]]] — **层流锥形火焰冲激响应**：单/双频 20~160 Hz（$St=0.66\sim5.25$）；**塞流对流模型在所有频率失效**，充分发展 **Poiseuille** 运动学模型到 $St\approx1.5$ 可用；冲激响应含**两个时滞 + 早期负瓣**（平坦火焰底部）；带物理约束 DDE 拟合单频至 45 Hz → 预测双频误差 10% 内；**实验只定出三角部分形心 9.0 ms，两时滞不可分离**（须固定为运动学值）；留出频率误差 3.1% (35 Hz) / 6.4% (45 Hz) / 15% (20 Hz)；$St>2.8$ 全部模型失效 ⭐⭐⭐⭐
+
+**⭐⭐⭐⭐ 多相流 / 界面 / 微流控**
+- [[2026-12-08-arXiv-2612.11544-A-matrix-free-differentiable-framework-for-soft]]]] — **柔体 EHL 可微框架**：FFT 边界元（弹性）+ 有限体积（润滑）耦合，统一 3D 瞬态撞击 / 载荷控制滑移 / **弹性 Leidenfrost**；**带压力分裂的隐式运动学格式保证正能量耗散**；自适应几何多重网格 + **Haar 细节分裂**；GPU + 自动微分 ⇒ **单块 NVIDIA B200 上 2.68 亿自由度**；支持梯度优化与形状优化 ⭐⭐⭐⭐
+- [[2026-12-08-arXiv-2612.10033-Imbibition-driven-ring-formation-colloidal-droplets-on-a]]]] — **渗吸驱动的环状沉积**（区别于 coffee-ring）：薄膜理论 + 二维 Richards 方程力学耦合；**流动只从接触线附近窄注入层渗入**，向外流动发生在**液滴内部**把胶体输运到接触线成环；两套匹配渐近（接触线内边界层 + 外自相似剖面）；书法墨水 + 和纸桌面实验验证 ⭐⭐⭐⭐
+- [[2026-12-08-arXiv-2612.11189-Beyond-concentration-polarization-in-ultrafiltration]]]] — **超滤相分离与迟滞**：Flory-Huggins + 平方梯度；两族稳态（**极化态** vs **凝聚态**）并存于双值点/旋节线界定的通量窗口 ⇒ **迟滞环且无不可逆性**；恒通量下表现为**跨膜压跳变**，恒压下**通量降至饱和的「封闭通量」**（推广凝胶极化律，常数由溶解度定）；**部分截留率防止凝聚**（低截留时任何通量都不该出污层）；$\gamma$-晶蛋白阈值低于数个 $\mathrm{L\,m^{-2}\,h^{-1}}$、压力跳变约 **0.25 bar** ⭐⭐⭐⭐
+- [[2026-12-08-arXiv-2612.09918-Flow-Invariant-Programmable-Concentration-Waveforms-via]]]] — **流不变微流控波形发生器**：十字交叉结水动力门控 + 对称被动混合，共同调节供给/门控流并**保持总流量恒定** ⇒ 独立控制脉冲幅度/时长/间隔；**外部控制器离散时序量化被色散放大** ⇒ 主导下游方差（幅度噪声近基线 4 倍）；无误码 **8-CSK 至 0.59 bit/s**（$0.98$ bit/s 有 ISI）；三参数输运模型（门控方程 + Taylor-Aris 色散）仅用孤立脉冲标定；**免训练单抽头 DFE 使符号错误降近 9 倍**；外推 10 cm 给出闭式时序规则 ⭐⭐⭐⭐
+- [[2026-12-08-arXiv-2612.08278-Interfacial-like-instabilities-in-plane-Poiseuille-flow]]]] — **胶束溶液的界面式不稳定**：RRM-R（可逆断裂-融合刚性棒）；**重入构造曲线**（剪切应力对剪切率多值）；**剪切应力的空间依赖性允许解在稳定分支间跳变** ⇒ 形成伸长取向区与近平衡区的**非平衡界面**（形似三层粘度分层流）；粘度失配 + 法向应力跳变驱动 ⇒ **手指状**结构（短波）与**蘑菇状**（长波，类似核心-环隙牛顿流）；初始失稳本质 2D ⭐⭐⭐⭐
+
+**⭐⭐⭐ 动理学 / 多相输运**
+- [[2026-12-08-arXiv-2612.11553-Decay-of-pressure-fluctuations-in-the-hard-sphere]]]] — **硬球压力涨落衰减**：非独立同分布硬球中压力矩围绕共同均值涨落；小涨落以**线性速率**（与幅度无关）阻尼，速率 = 常规 Boltzmann 应力阻尼率的 **5/6** ⇒ 解释低马赫下可压缩流的某些行为 ⭐⭐⭐
+- [[2026-12-08-arXiv-2612.08057-Effects-of-Solid-Solid-Collisions-on-Alumina-Particle]]]] — **DSMC 固体火箭尾羽流氧化铝弥散**：气-固（Burt + 同步模型混合）+ **固-固硬球碰撞**；**固-固碰撞使弥散角从 $19.4^\circ$ 增至 $48.7^\circ$**（同入口条件）；速度差异促碰撞、尺寸差异放大速度变化；**尺寸类离散数本身是数值参数**（类数越多弥散越大）；大质量中位直径分布 ⇒ $86.2^\circ$ 且**部分颗粒上游运动**（撞击风险）⭐⭐⭐
+- [[2026-12-08-arXiv-2612.09293-Mean-Field-Error-Bounds-for-Random-Batch-Particle-Systems]]]] — **随机批次粒子系统误差界**：批大小 $\sim N^{\rho}$、分批间隔 $\sim N^{-\nu}$，$\omega=\min\{1,\rho+\nu\}$；$0<\beta<\omega/d$ 且 $0<\alpha<(\omega-(d-2)\beta)/2$ ⇒ 最大轨迹误差以任意高代数概率 $\le N^{-\alpha}$；覆盖任意 $d\ge2$ 的牛顿/屏蔽牛顿力；有配套 Lean 项目 ⭐⭐⭐
+- [[2026-12-08-arXiv-2612.09142-Vanishing-viscosity-rates-via-the-nonlinear-adjoint]]]] — **非局部消失黏性收敛率**：非对称稳定核（阶 $2s\in(1,2)$）下建立**非局部 Bochner 恒等式**（不需核对称）；恢复一致收敛率；**Lebesgue 空间收敛**靠临界可积性阈值处 weak-type 估计 + 对偶论证；速率（含对数修正）最优且**不依赖核的各向异性** ⭐⭐⭐
+
+**⭐⭐⭐ 实验 / 工程诊断**
+- [[2026-12-08-arXiv-2612.08391-Intermittency-of-turbulent-inflow-persists-in-short-lived]]]] — **风机载荷的间歇性**：超统计扩展**保持二阶统计量不变**（区别于既有非高斯模型）；10 MW 风机：**损伤等效载荷 +1~2%**，短时极端事件**频繁 20~30%**（塔底前后向弯矩达 +40%）；事件尺寸分布可由**湍流强度高约 2 个百分点**（高一档 IEC 类别）等效匹配；机理为 $\tau\lesssim3$ s 尺度上的持续间歇性（旋转系速度相关函数首个极小值），**转子越大越低估** ⭐⭐⭐
+- [[2026-12-08-arXiv-2612.08060-On-the-bi-stable-wake-transitions-of-a-rectangular-base]]]] — **Ahmed body 尾迹双稳态**（壁面解析 LES，$Re=2.1\times10^5$）：P/N 两态对应底面压力梯度正/负垂直分量；**降低底面动量者（支撑尾迹、静止地面边界层）促 P 态**，**移动地面平直流线促 N 态**；偏航下**支撑的存在似为触发双稳态的必要条件**；提出带湍流背景的分岔框架 ⭐⭐⭐
+- [[2026-12-08-arXiv-2612.08740-Explicit-Corrections-for-Finite-Viscosity-and-Ambient-Gas]]]] — **振荡液滴法 Lamb/Rayleigh 公式修正**：真空 Lamb 公式对金属**低估粘性 1~2%**、液态氧化铝约 **8%**；常压 Ar/He 使金属阻尼率上升 1.8~4.5%（Si 达 30%）⇒ **两偏差方向相反、必须同时修正**；闭式修正后金属残余误差 $\le0.3\%$，进一步受**有效气体温度**限制 ⭐⭐⭐
+- [[2026-12-08-arXiv-2612.11538-Contributions-to-Numerical-Treatment-of-Thermodynamic]]]] — **数据驱动力学的可容许性强制**：逐点不等式约束（Lagrange 乘子）+ 互补条件；扩散问题通量-梯度内积**非正**、线性弹性应力-应变收缩**非负**；inf-sup 稳定混合有限元离散；**Newton-Uzawa vs PDAS** ⇒ PDAS 约束施加**远更准确高效**，能从含噪/部分违约数据集恢复可容许场 ⭐⭐⭐
+- [[2026-12-08-arXiv-2612.09058-Torus-bubble-for-three-immiscible-fluids]] — **三种互不相溶流体即可实现环面气泡**（此前高亏格泡团几何都复杂）；给出简洁构型描述 ⭐⭐⭐
+
+**⭐⭐ 理论 / 数学分析（21 篇 `math.AP` 等）**
+
+代表性条目（完整 63 篇见 [[2026-12-08-daily-search-report]]）：
+
+- [[2026-12-08-arXiv-2612.09662-Blow-up-criteria-in-anisotropic-Lebesgue-spaces-for-the]]]] — **NSE–LL–DMI 系统三类压力相关爆破判据**（各向异性 Lebesgue 空间，含对数精化与端点情形）；主类：$\frac{2}{\kappa}+\frac{1}{p}+\frac{1}{q}+\frac{1}{r}=2$（$2\le p,q,r\le\infty$），次类 $=3$，第三类 $\partial_3P$ 型 ⭐⭐⭐
+- [[2026-12-08-arXiv-2612.10536-Non-uniqueness-from-the-rest-state-for-the-compressible]]]] — **可压 NS 从静止态的非唯一性**：对每个有限 $T$ 与 $(s,p)$（$0\le s<1$、$1\le p<2/(1+s)$）构造**可数无穷族**分布解 ⭐⭐⭐
+- [[2026-12-08-arXiv-2612.10078-The-Stability-and-Uniqueness-of-the-Power-Law-Vortex]] — **幂律涡稳定性与唯一性**：构造显式有界可逆相似变换把线性化化为**常系数导数 + 标量移位**；确定精确谱与增长界、给出显式半群（回答 Vishik 的问题）；唯一性：$0<\alpha<2$ 时重整化弱解的扰动属 $L^\infty(0,T;L^1\cap L^p)$（$\max(2/(3-\alpha),1)<p<\infty$）则必保持幂律涡；**推广到单符号非增径向涡** ⭐⭐⭐
+- [[2026-12-08-arXiv-2612.10322-Finite-time-blow-up-for-axisymmetric-Euler-equations-with]]]] — **带旋轴对称 Euler 有限时间爆破**：对任意光滑无旋轴对称初速构造环量 $\Gamma_0$ 使解有限时间爆破 ⭐⭐
+- [[2026-12-08-arXiv-2612.10408-Stability-of-the-3D-Boussinesq-equations-with-horizontal]]]] — **三维 Boussinesq 稳定性**：单方向水平热扩散即足以（全空间、水平粘性） ⭐⭐
+- [[2026-12-08-arXiv-2612.09324-Low-Mach-number-limit-for-large-data-solutions-of-the]]]] — **旋转可压 NS 低马赫极限**：固定角速度足够大时，不可压部分**无损导数**收敛到旋转不可压 NS（临界空间 $\mathbb{B}^{1/2}_2\cap\mathbb{B}^{3/2}_2$），声学变量 $\to0$；高频用频率包络法保证尾项一致小 ⭐⭐
+- [[2026-12-08-arXiv-2612.08108-Nonlinear-concentration-and-optimal-affine-pressure]]]] — **双参数双曲松弛 NS**：加权初能量 $I_\delta\le m_T\sqrt\delta$ 下存在性 + 线性修正能量界；**最优仿射压力恢复判据 $\rho_\delta=o(\delta^{3/4})$**（$O(\delta)$ 处为 $H^{1/2}$）；下界用两个初始不相交螺线包 + 平行四边形恒等式 + 电报波构造 ⭐⭐
+- [[2026-12-08-arXiv-2612.08532-On-the-inviscid-limit-for-incompressible-axisymmetric]]]] — **圆柱外无粘极限**：Navier 滑移边界 + 轴对称带旋初值（$\|ru_{0\theta}^\nu\|_{L^\infty}=O(\sqrt\nu)$）⇒ 收敛到**无旋**轴对称 Euler 弱解；难点在归一化涡量壁面值与轴向速度的耦合（De Giorgi + Giaquinta 迭代闭合） ⭐⭐
+- [[2026-12-08-arXiv-2612.09465-Exponential-stability-of-three-dimensional-compressible]]]] — **可压向列型液晶流指数稳定**：有界单连通域 + Navier 滑移 + Neumann director；相对能量与 $\|\nabla u\|,\|\nabla^2 d\|$ 以 $\le Ce^{-ct}$ 衰减（**含真空态**）；密度沿粒子轨迹指数趋于均值 ⭐⭐
+- [[2026-12-08-arXiv-2612.09845-Stability-of-viscous-shocks-in-planar-non-isentropic]]]] — **非等熵辐射 MHD 粘性激波稳定性**（半直线、大初始扰动、绝热无滑移壁）：弱外向快 Lax 激波附近强解整体存在唯一；线性/二次接触时 $L^2$ 误差时间一致有界；**三次接触时不存在这样的平移** ⭐⭐
+- [[2026-12-08-arXiv-2612.10248-Linear-Hadamard-ill-posedness-of-the-3D-free-boundary]]]] — **三维自由边界理想 MHD 线性化的 Hadamard 不适定性**（旋转平衡点） ⭐⭐
+- [[2026-12-08-arXiv-2612.10397-Viscous-Asymptotic-Profiles-and-Global-Dynamics-of-Piston]]]] — **活塞驱动球激波**：对每个给定活塞速度与足够大初半径构造 NSF 解的光滑逼近与全局动力学 ⭐⭐
+- [[2026-12-08-arXiv-2612.09336-Two-Growing-Modes-and-Intersecting-Spectral-Figure-Eights]]]] — **两层水波的谱 8 字**：表面模与内部模可同 Floquet 指数增长；纯重力 + 等 Bernoulli 偏移时上深度超阈值即开放不稳定带；内部带可为单流体深水带的任意正倍数；**张力中性值附近开不稳定区间** ⭐⭐
+- [[2026-12-08-daily-search-report]] — **本轮完整报告**（63 篇全表 + 技术观察 + 落地优先级清单）
+
+**方法论观察**：本轮 3 篇 LBM/DG 论文（`2612.11195`/`2612.10877`/`2612.09917`）的共同点是**先做线性/谱/定理级分析，再谈修正** —— 结论多为「在给定约束下不可能」，因而修正方案的改动量极小（`2612.11195` 仅需改拖曳弛豫与平衡态压力系数两处）。与「用调参掩盖结构问题」的常见做法形成对照。
+
+---
 
 ### 2026-12-04（本次收录：**10 篇**，批次 Fri 4 Dec 2026）
 
