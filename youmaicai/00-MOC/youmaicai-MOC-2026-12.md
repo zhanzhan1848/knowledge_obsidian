@@ -44,22 +44,67 @@
 | 2026-12-05 | [What Transfers to Action: Linking VLM Capabilities to VLA Performance](https://arxiv.org/abs/2612.05699) | VLM→VLA, 激活修补, 能力迁移 |
 | 2026-12-05 | [Counterexample-Aware Influence Routing for Budgeted LLM Reasoning](https://arxiv.org/abs/2612.05356) | CAIR, 断言图, 反例探针, 次模性 |
 
+### 2026-12-09 (周三)
+
+| 日期 | 论文 | 核心标签 |
+|------|------|----------|
+| 2026-12-09 | [WüNLP at COILD-INDIC-MT 2026: LoRA-Tuned LLMs for Direct Indic-Indic Translation](https://arxiv.org/abs/2612.13565) | 低资源翻译, 多方向联合LoRA, 原生文字, 共享任务第一 |
+| 2026-12-09 | [Training Language Models to Orchestrate Their Own Exploration](https://arxiv.org/abs/2612.13552) | exploration contraction, 多智能体编排, LOrE, 1M token测试时计算 |
+| 2026-12-09 | [Safe Deployment-Time Learning from Untrusted Users](https://arxiv.org/abs/2612.13633) | SafeDTL, 部署后学习, 标签投毒, LLM同义判定不可信 |
+| 2026-12-09 | [Measuring How AI Agents Persuade and Negotiate: Outcome-Grounded Process Evaluation of Strategic Dialogue](https://arxiv.org/abs/2612.13673) | LLM-judge验证, 结果锚定, 理论rubric, 分阶段预测 |
+| 2026-12-09 | [DoZero: Tiny Portuguese Embedding Models Trained from Scratch](https://arxiv.org/abs/2612.13444) | 巴葡嵌入, MoE双视图, MaxSim晚交互, 蒸馏 |
+| 2026-12-09 | [Homework in the Wild: Revealing the Perception-Reasoning Imbalance in Multimodal Foundation Models](https://arxiv.org/abs/2612.13392) | HIW-100, 感知-推理失衡, 自对齐, 照片vs数字版 |
+| 2026-12-09 | [Hyperbolic Embedding Layers for Language Modeling](https://arxiv.org/abs/2612.13362) | 双曲嵌入, 黎曼优化, 投影回欧氏, 困惑度 |
+| 2026-12-09 | [Controlling Robot Behavior at Inference Time: Weights-based SAE Steering in Vision Language Action Models](https://arxiv.org/abs/2612.13645) | SAE权重空间steering, VLA可解释性, 推理时免训练 |
+| 2026-12-09 | [The Block Boundary Curse: How Block Diffusion Language Models Bring Back the Reversal Curse](https://arxiv.org/abs/2612.13531) | 块扩散LM, reversal curse, 跨块0.8%, FoldBlock |
+| 2026-12-09 | [Scaling Looped Language Models: Regularization and Efficiency in Depth](https://arxiv.org/abs/2612.13385) | MiMiMo, expert-tied loop, 700B MoE, +0.74%参数 |
+| 2026-12-09 | [Not All Errors Are Final: Hallucination Mitigation as Trajectory Search in Diffusion Language Models](https://arxiv.org/abs/2612.13589) | dLLM, 轨迹搜索, 可达性15.04%, ReTrace |
+| 2026-12-09 | [AmphionLive: An Open-Source Full-Duplex Voice Interaction Agent](https://arxiv.org/abs/2612.13684) | 全双工语音, Thinker-Talker, 80ms, EmiliaDuplex 55.8k小时 |
+| 2026-12-09 | [OfficeRL: Training Office-Editing Agents via Verified Task Synthesis](https://arxiv.org/abs/2612.13448) | Office编辑RL, 675条可执行规则, 可验证奖励 |
+| 2026-12-09 | [Many Sites, Rich Gates: Scaling LLMs with Per-Layer N-gram Embeddings](https://arxiv.org/abs/2612.13575) | N-gram PLE, 逐层门控, SSD卸载, 超Engram |
+| 2026-12-09 | [The Mismeasure of Toxicity: Most Published Scores Cannot Be Identified, Reproduced, or Validated](https://arxiv.org/abs/2612.13623) | 毒性度量, 可标识性11.3%, ToxTrace, Perspective关停 |
+| 2026-12-09 | [Recovery, Transfer and Forgetting with On-Policy Distillation](https://arxiv.org/abs/2612.13544) | OPD, recovery>95%, transfer, 无系统遗忘 |
+| 2026-12-09 | [Toward Self-Evolving AI Agents: Wireless Digital Twins as Training Grounds](https://arxiv.org/abs/2612.13520) | 数字孪生, 独立验证器, 自演化, HIL |
+| 2026-12-09 | [What Do Extra LLM Calls Buy? A Break-Even Analysis of Voting, Discussion, and Cascades](https://arxiv.org/abs/2612.13402) | 投票/讨论性价比, 63.5-100%同错, 非劣效检验 |
+| 2026-12-09 | [Self-Attention Dynamics in Transformers: An overview from a dynamical systems perspective](https://arxiv.org/abs/2612.13356) | 动力系统视角, 多智能体类比, 教程 |
+| 2026-12-09 | [Are Correct Causal Answers Decodable Even When Model Behavior Is Weak?](https://arxiv.org/abs/2612.13667) | 线性探针91.2%, 行为50%, 知道但没说, Corr2Cause |
+| 2026-12-09 | [EvoSkillQA: Failure-Driven, Regression-Gated Evolution of Web Question Answering Skill Libraries](https://arxiv.org/abs/2612.13341) | failure-to-change, 回归闸门, 回放准入, 历史回归10.58%→5.10% |
+| 2026-12-09 | [Not All Audio Counts: Diagnosing and Mitigating the Speech-Nonspeech Gap in Large Audio-Language Models](https://arxiv.org/abs/2612.13543) | 音乐缺整合/声音缺读出, BTA双段LoRA, 早层晚层 |
+| 2026-12-09 | [OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents](https://arxiv.org/abs/2612.13675) | rollout复用, 按序多步状态变化, 辅助监督 |
+| 2026-12-09 | [AI4Sci-Bench: End-To-End Science Tasks for AI Agents](https://arxiv.org/abs/2612.13502) | 真实科研任务, 重跑代码验证, 专家校验, 100任务 |
+| 2026-12-09 | [Watch Your Norms: On Test-Time Expert Reduction in Multilingual MoEs](https://arxiv.org/abs/2612.13386) | top-k裁剪, 范数过冲, 低资源语言断崖, 免训练修正 |
+| 2026-12-09 | [Knowing or Deferring? Decomposing Subject-Level Sycophancy in LLMs](https://arxiv.org/abs/2612.13486) | 谄媚双分支, margin可从logits算, 学科差异39.3%-92.9% |
+| 2026-12-09 | [Noesis: Enterprise Knowledge Retrieval Without Confabulation](https://arxiv.org/abs/2612.13449) | 企业RAG, 确定性优先, 4B零编造, 跨域桥接翻倍 |
+| 2026-12-09 | [Reference-Free Skill-Based Self-Evolution for Professional Work](https://arxiv.org/abs/2612.13587) | SkillOpt-GDP, 无参考自验证, critique/validation分工 |
+| 2026-12-09 | [Heimdal: A PII Masking Model That Outperforms OpenAI's Privacy Filter and GLiNER2](https://arxiv.org/abs/2612.13614) | PII掩码前置, 25欧洲语言, 7.9%泄漏, 合成基准局限 |
+| 2026-12-09 | [Synthetic Identities as Demographic Priors: Anchoring Digital Twins to Estimate Subgroup Opinion](https://arxiv.org/abs/2612.13424) | 人口统计先验, 平方误差降25-31%, 截止后调查 |
+| 2026-12-09 | [AgentBlackBox: Learning Counterfactual World Models for Debugging and Repairing Language Agents](https://arxiv.org/abs/2612.13437) | 反事实世界模型, 回放验证, 排序先于解码 |
+| 2026-12-09 | [Sample Frequencies Are Not Probabilities: Label-Free Thresholds for Set-Valued Self-Consistency](https://arxiv.org/abs/2612.13423) | θ=1/2错误, 192/246格, θ_self不动点, 零标签 |
+| 2026-12-09 | [When Early Offline Evaluation Rejects Better Conversion Models](https://arxiv.org/abs/2612.13650) | 延迟反馈, 标签未成熟, 双修正一致裁决, 2.5% vs 25% |
+| 2026-12-09 | [The Hegel Machine: Epistemic Recursive Self-Improvement](https://arxiv.org/abs/2612.13350) | 假设历史即理论, 范围收窄, 概念提升, 记忆谱系 |
+| 2026-12-09 | [Blaze: Portable ML Compilation From Plain Loops for Humans and Agents](https://arxiv.org/abs/2612.13627) | .blz类型化循环, Lum调度, 6后端, 循环微分 |
+| 2026-12-09 | [What Memory Do World Models Need?](https://arxiv.org/abs/2612.13504) | AptMem, 逐头记忆分配, Summary/Exemplar, 响应误差 |
+| 2026-12-09 | [LoopWriter: Closed-Loop Requirement Learning for Generative Writing](https://arxiv.org/abs/2612.13521) | instance/meta keypoint, 任务本体, 可靠性加权RL |
+| 2026-12-09 | [Detection of AI-generated text in titles and abstracts of fifteen rheumatology journals](https://arxiv.org/abs/2612.13497) | AI生成比例, Pangram/GPTZero, 检测器误判率未量化 |
+| 2026-12-09 | [When the Best Items Disappear First: Availability Bias in Recommender Systems](https://arxiv.org/abs/2612.13427) | 需求耗尽平台, 负采样偏差, 不可识别性, active-set估计器 |
+| 2026-12-09 | [Order, Exposure, or Support? Disentangling Curriculum Effects on Grokking](https://arxiv.org/abs/2612.13412) | order/exposure/support解耦, 22步区段, Harrell C=0.65 |
+
 ---
 
-## 本期主题归纳
+## 本期主题归纳（2026-12-09）
 
 | 主题 | 论文数 | 代表工作 |
 |------|--------|---------|
-| 表征与涌现的怀疑（否证优先） | 3 | Emergent Symbols · Working Memory · Semantic irreversibility |
-| 奖励鸿沟（RLVR / DPO 的实际作用与漏掉的东西） | 2 | Trace Rigour · Old Answers · DPO 消融 |
-| Agent 可靠性与安全 | 5 | DoG · Autonomous Safety Control · Causal Trust Graph · Risk-Aware · VeilGRPO |
-| 基准与评测方法论（给现有基准做压力测试） | 5 | TraceWitness · PLAIDEval · RubricRobustness · MuddleBench · CoT 与词表 |
-| 低资源 / 主权语言模型 | 3 | VAI-1.3 · Guará 0.8B · Data Diversity Matters |
-| 架构与效率（固定参数下的复用） | 4 | Recurloop · FreeLong · RCD · GEAR |
-| 长思维链的病理与低成本治疗 | 2 | StratEdit · Recentering |
-| 推理搜索（验证器反馈 → 结构化指引） | 3 | SemCDCL · CAIR · PreVision |
-| 社会科学的 LLM 使用与失真 | 3 | 群体误表征 · 计算社科综述 · VLM→VLA |
+| 「知道但没说」——行为弱与表征强的分离 | 3 | Correct Causal Answers · Knowing or Deferring · Not All Audio Counts |
+| 推理算力的真实去向与性价比 | 2 | Orchestrate Their Own Exploration · What Do Extra LLM Calls Buy |
+| 度量的可识别性 / 可复现性 / 时机 | 4 | Mismeasure of Toxicity · Persuade and Negotiate · Sample Frequencies · Early Offline Evaluation |
+| 自我修改系统的准入控制 | 3 | EvoSkillQA · SkillOpt-GDP · AgentBlackBox |
+| 架构与效率（参数外置 / 层循环 / 嵌入几何） | 4 | Looped LMs (MiMiMo) · N-gram PLE · Hyperbolic Embedding · Block Boundary Curse |
+| 多语言与低资源 | 3 | WüNLP Indic-MT · DoZero · Multilingual MoE top-k |
+| 部署期的现实约束（安全 / 隐私 / 评测时机） | 4 | SafeDTL · Heimdal · Early Offline Eval · Availability Bias |
+| Agent RL 的辅助监督与可验证奖励 | 3 | OSCP · OfficeRL · AI4Sci-Bench |
+| 记忆与自我演化架构 | 3 | What Memory Do World Models Need · Hegel Machine · Wireless Digital Twins |
 
-**一句话总结**：这期最强的信号是「把看起来像能力的现象拆开做对照实验」——最有价值的结论多数来自否证而非构建。
+**一句话总结**：这期最强的信号是「把看起来像能力的问题拆成机制问题并用量钉住」——今天有 11 篇论文给出了可直接复用的负面结果或量化陷阱，其中最可落地的是自一致性阈值、投票性价比、top-k 多语言断崖、block diffusion 跨块召回这四条。
 
-*最后更新: 2026-12-05*
+*最后更新: 2026-12-09*
