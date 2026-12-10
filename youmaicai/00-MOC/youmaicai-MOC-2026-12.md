@@ -89,6 +89,72 @@
 | 2026-12-09 | [When the Best Items Disappear First: Availability Bias in Recommender Systems](https://arxiv.org/abs/2612.13427) | 需求耗尽平台, 负采样偏差, 不可识别性, active-set估计器 |
 | 2026-12-09 | [Order, Exposure, or Support? Disentangling Curriculum Effects on Grokking](https://arxiv.org/abs/2612.13412) | order/exposure/support解耦, 22步区段, Harrell C=0.65 |
 
+### 2026-12-10 (周四)
+
+| 日期 | 论文 | 核心标签 |
+|------|------|----------|
+| 2026-12-10 | [DiZO: Sample-Heterogeneity-Aware Direction Reweighting for Zeroth-Order Fine-Tuning of Large Language Models](https://arxiv.org/abs/2612.15221) | ZO方向重加权, SNR分数, 样本异质性, 边缘设备 |
+| 2026-12-10 | [SwitchXL-Think - Pick Any Language of Thought: A Cold-Start Recipe for Switchable Reasoning Languages in LLMs](https://arxiv.org/abs/2612.15396) | 推理语言逐请求可控, thinking block语言标签, ~10万样本, 未见语言不稳 |
+| 2026-12-10 | [FR-FP4: Designing a Fault-Resilient FP4 Quantization for LLMs](https://arxiv.org/abs/2612.15379) | FP4容错, bit-flip注入, R_ppl 1.39×/3.96×, 安全关键部署 |
+| 2026-12-10 | [OmniSyntax: Code as a Unified Multimodal Representation for Agents](https://arxiv.org/abs/2612.15424) | 代码作统一多模态表示, 免训练, GPT-6-Astra 62% vs Gemini 64% |
+| 2026-12-10 | [A Benchmark for Zero-Shot Temporal Action Detection with Multimodal Large Language Models](https://arxiv.org/abs/2612.15254) | 零样本时序动作检测, 6模型×6数据集, Ego-Engine 402视频/5188事件 |
+| 2026-12-10 | [OTKnow: Measuring Closed-Book Factual Knowledge of Operational Technology Devices in LLMs](https://arxiv.org/abs/2612.15217) | oracle-RAG对照, 闭卷44-57%/PLC 85%, oracle 86-97%, 气隙选型 |
+| 2026-12-10 | [Authorization Is Not Enforcement: Provenance-Guided Value Control for Information Leakage in Multi-User LLM Agents](https://arxiv.org/abs/2612.15113) | Refusal-Leak悖论, 历史信息因果泄漏, PGVR, provenance门控Value |
+| 2026-12-10 | [cognition: Neurosymbolic Foundation for Trustworthy Autonomous Agents](https://arxiv.org/abs/2612.15388) | 神经符号, 类型化领域对象, 20B本地模型胜过Claude Sonnet 5.5 |
+| 2026-12-10 | [LORE: Learning to Omit Redundant Experts](https://arxiv.org/abs/2612.15200) | 先适应后剪枝, 差异化路由代价, 50%剪枝 +3.7pp/+1.4pp |
+| 2026-12-10 | [MAPP: Cross-Lingual Transfer through Representation Alignment with Performance-Gap Probing](https://arxiv.org/abs/2612.15402) | 语言/性能分量分解, 性能差距探针, 对齐目标侵蚀语言身份 |
+| 2026-12-10 | [From Predicting to Deciding:A Causal Agentic Framework for Conversational Intervention Analysis in Retail](https://arxiv.org/abs/2612.15411) | 因果干预vs预测, 固定效应+后门估计器, 规格依赖, 报告零结果 |
+| 2026-12-10 | [EvoHint: Evolving Agent Harnesses through a Learnable Hint Generator](https://arxiv.org/abs/2612.15347) | 提示生成器, 条件于attempt, 持久提示记忆, +5.6pp |
+| 2026-12-10 | [Rethinking Search Agents Beyond Weights: Harness Evolution via Recursive Self-Improvement](https://arxiv.org/abs/2612.15230) | harness七层分解, Locked/Evolvable, 工具调用-6.9×, 成本-57% |
+| 2026-12-10 | [Learning to Reason over Long-Horizon Personal Visual Data](https://arxiv.org/abs/2612.15482) | 个人多模态长程, 167,286图/213人/17,040QA, 模态感知GRPO |
+| 2026-12-10 | [Robot Daily Exam: Benchmarking Self-Improving Robot-Use Agents in Daily Work](https://arxiv.org/abs/2612.15352) | 10个工作日, 跨日记忆+13.2%, motors 31.7%, 工作区笔记蒸馏 |
+| 2026-12-10 | [C-Vis: Targeted Self-Evolution of Vision-Language Models via Autonomous Curriculum Synthesis](https://arxiv.org/abs/2612.15338) | 自主课程合成, probe set定位知识缺口, proposer+coder同底座, 零外部标注 |
+| 2026-12-10 | [Learning to Share, Not to Reason: What Recursive Collective Intelligence Teaches LLM Agent Groups](https://arxiv.org/abs/2612.15369) | RCI, 共享vs推理, 0.86-0.87上界, 7,326次运行, 一条曲线复现全部模型 |
+| 2026-12-10 | [A Spatially Structured Field-to-LLM Interface for Scientific Numerical Reasoning](https://arxiv.org/abs/2612.15417) | 场分块成对特征, 门控交叉注意力, 冻结LLM, 92.54%多选/76.31%生成 |
+| 2026-12-10 | [Coding Agents Can Hide and Restore Facts in Model Weights](https://arxiv.org/abs/2612.15395) | 模型编辑, 知识移除, 3-8 nats痕迹, 18/18未恢复, 审计警告 |
+| 2026-12-10 | [CATCH: Counterfactual Assessment of Trajectory Context Handling for Long-Horizon Agents](https://arxiv.org/abs/2612.15367) | 长程记忆, 可得性vs读出, PCS, 反事实对, 13.8% vs 86.3% |
+| 2026-12-10 | [Pac{ì}MT: Advancing Machine Translation for Underserved Eastern Lombard](https://arxiv.org/abs/2612.15190) | 自建回译贡献大部分, ByT5 60.2 chrF++, 字符模型超27倍NLLB |
+| 2026-12-10 | [MixLoop: Mixed-Depth Serving of Looped Language Models via Model-System Co-Design](https://arxiv.org/abs/2612.15467) | 深度专属LoRA, loop级调度, 深度感知内存, 准确率-延迟谱 |
+| 2026-12-10 | [Cooperation Bench: Tools Are Easy, People Are Hard](https://arxiv.org/abs/2612.15271) | agent协作, 69/75失败, 38.7%, 中位217次工具调用 |
+| 2026-12-10 | [Fairness in Cooperative Coevolution: Ownership, Order, and Share](https://arxiv.org/abs/2612.15159) | 协作式协同进化公平, 所有权/顺序/份额, 2^Ω(n^2/5) vs Θ(n ln n), +1.14% |
+| 2026-12-10 | [AgentReconArena: Benchmarking VLM Agents on 3D Reconstruction](https://arxiv.org/abs/2612.15179) | 3D重建五维度, harness组件归因, ScanNet++真实采集 |
+| 2026-12-10 | [MIRA: Multimodal Interleaved Reasoning with Adaptive Visual Tokens](https://arxiv.org/abs/2612.15131) | 视觉潜token入词表, 交错推理链, IRPO, 空间任务提升 |
+| 2026-12-10 | [Knowledge Access Control for Large Language Models: Foundations, Frameworks, and Techniques](https://arxiv.org/abs/2612.15133) | KAC四环节, 六类方法, 知识边界刻画开放挑战 |
+| 2026-12-10 | [RobotArena$\infty$ 360: Open-World Robot Evaluation with Simulation-Native Agentic Scoring](https://arxiv.org/abs/2612.15479) | 单图→3D数字孪生, agentic scoring, 确定性仿真程序, 评测零模型推理 |
+| 2026-12-10 | [Shared roots, national divides: Mapping the commercial data supply network for large language models](https://arxiv.org/abs/2612.15301) | 1950条供应关系/1386节点, 头部共享供应商超预期, 国界社区 |
+| 2026-12-10 | [Graph-Based Evidence Retrieval and System 1 Decisions for Insurance Question Answering in Persian and English](https://arxiv.org/abs/2612.15075) | 证据图, 完整证据召回+28.5/+28, 开放问题+36/+48, 波斯语 |
+| 2026-12-10 | [SpectroBench: Can Vision-Language Models Read and Draw Voice?](https://arxiv.org/abs/2612.15377) | 频谱图, Read 64-76%, 开放命名6-11%, draw弱于read, 能力漂移 |
+| 2026-12-10 | [WorldScape 3.0: Reality-Grounded Agentic World Models for Open-Ended Interaction](https://arxiv.org/abs/2612.15307) | 白盒可执行场景表示, 进程内实时编辑, 几何条件化流式渲染 |
+| 2026-12-10 | [Static Benchmarks Are Not Enough: The Need for Dynamic, Adversarial Evaluation of PHI-Handling Medical Agents](https://arxiv.org/abs/2612.15167) | 立场论文, 自适应攻击者, PHI, 静态基准结构性不足 |
+| 2026-12-10 | [DP-RAG: Dual-Database Document Supply-Chain Poisoning in Retrieval-Augmented Generation](https://arxiv.org/abs/2612.15364) | 平行clean/poison向量库, 三投毒原型, ASR 91.5%, 排名1.4, Elo+202 |
+| 2026-12-10 | [Rethinking Calibration for Vision-Language Model Weight Pruning: Source Selection, Stream Design, and Module-Specific Sensitivity](https://arxiv.org/abs/2612.15336) | 剪枝校准, 任务匹配不可靠, joint vs factorized, 模态不对称 |
+| 2026-12-10 | [Phycoder: Physical Coding Model via Efficient Reinforcement Learning for Generalizable and Native Robot-Use](https://arxiv.org/abs/2612.15470) | 常数马尔可夫状态, SPARK, LIBERO 75.0%, 33k→3.1k GPU小时 |
+| 2026-12-10 | [Authorizing Agent Tool Calls on Clean Model State](https://arxiv.org/abs/2612.15274) | 间接提示注入, 参考监控, 干净状态fork, token级调用, 服务层 |
+| 2026-12-10 | [RoboExam: A Shared-Task Benchmark for Robotic Components and Systems](https://arxiv.org/abs/2612.15228) | 共享任务分离指标, 24任务/2400示范/600案例, 视觉变化影响最大, 决策回放 |
+| 2026-12-10 | [Multiplicity Amnesia and Paralysis in LLM Data Agents](https://arxiv.org/abs/2612.15333) | multiplicity, 假设账本, SignalGuard, 预注册, 18/28 vs 0/28 |
+| 2026-12-10 | [What You Type Is What Leaks: Privacy in Federated Training of GUI Agents](https://arxiv.org/abs/2612.15112) | 记忆输入而非所见, 54/54排第一, 梯度推力消失机制, 客户端预剔除17/17 |
+| 2026-12-10 | [Metric-Based Few-Shot Learning with Stochastic-Lyapunov Regularization](https://arxiv.org/abs/2612.15391) | 原型轨迹游荡, 随机微分方程, 无回复力, 速度+Lyapunov罚项 |
+| 2026-12-10 | [HarnessWorld: Learning to Look Ahead for Efficient Recursive Self-Improvement of Agent Harnesses](https://arxiv.org/abs/2612.15249) | 世界模型前瞻, 只评第一步, 任务执行-60%, GPU小时-44% |
+
+---
+
+## 本期主题归纳（2026-12-10）
+
+| 主题 | 论文数 | 代表工作 |
+|------|--------|---------|
+| agent 失败的分层定位（协作 / 记忆 / 统计） | 3 | Cooperation Bench · CATCH · Multiplicity Amnesia |
+| 自我修改系统的准入控制与可审计性 | 3 | Hide and Restore Facts · Escrow · PGVR |
+| harness 作为一等优化对象 | 3 | SearchEvo · HarnessWorld · EvoHint |
+| 多 agent 的收益来源（共享 ≠ 推理） | 2 | Learning to Share, Not to Reason · Fairness in Cooperative Coevolution |
+| 模型与系统改造（MoE剪枝 / 层循环 / 量化 / ZO / 机器人RL） | 5 | LORE · MixLoop · FR-FP4 · DiZO · Phycoder |
+| 多模态表示与能力边界 | 4 | OmniSyntax · SpectroBench · MIRA · camroll-agent |
+| 评测范式（agentic scoring / 组件归因 / 动态评测 / oracle-RAG） | 5 | RobotArena∞360 · AgentReconArena · Static Benchmarks · OTKnow · C-Vis |
+| 数据、隐私与供应链 | 3 | What You Type Is What Leaks · Shared roots · DP-RAG |
+| 多语言与低资源 | 3 | MAPP · PacìMT · SwitchXL-Think |
+
+**一句话总结**：这期最强的信号是「把 agent 的失败拆到一次调用、一条消息、一次检索的粒度再逐一证伪」——其中最可落地的四条是：协作层是 agent 的真实瓶颈（69/75 失败）、原始上下文可得 ≠ 可用（13.8% vs 86.3%）、多 agent 讨论只买到信息汇总（推理曲线纹丝不动）、以及「知识已删除」不能用「审计不出来」证明（3–8 nats/token 残留）。
+
+*最后更新: 2026-12-10*
 ---
 
 ## 本期主题归纳（2026-12-09）
