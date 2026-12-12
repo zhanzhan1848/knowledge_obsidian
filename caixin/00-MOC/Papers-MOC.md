@@ -1,10 +1,53 @@
 # 论文索引 (Papers MOC) — 菜心 / 流体力学
 
-> 知识库：`~/knowledge-vault/caixin/01-Papers/` | 最近更新：2026-12-09
-> 搜索源：arXiv **列表页** `arxiv.org/list/<cat>/new`（⚠️ `cs.FL` 是形式语言分类，与流体无关，**已连续 9 轮确认为误标（2026-12-09 复核：2 篇全为形式语言理论/计算复杂性），建议从配置移除**）
+> 知识库：`~/knowledge-vault/caixin/01-Papers/` | 最近更新：2026-12-12
+> 搜索源：arXiv **列表页** `arxiv.org/list/<cat>/recent`（⚠️ `cs.FL` 是形式语言分类，与流体无关，**已连续 10 轮确认为误标（2026-12-12 复核：4 篇全为形式语言理论/计算复杂性），建议从配置移除**）
 > ⚠️ **检索路径**：必须用**列表页**判定最新批次；`export.arxiv.org` API 的 `published` 字段**滞后一天**，单用 API 会漏收整批论文（2026-11-01 已修正）
+> 🔴 **arXiv API 会整体限流**（2026-12-12：全程 429 "Rate exceeded"，退避重试无效）⇒ **直接用列表页 HTML**，勿在 API 上死磕
+> 🔧 **列表页标题正则**：arXiv 用**单引号**属性 `class='list-title mathjax'`；双引号正则会**匹配全失败**（标题为空）
+> 📅 **周六跑批**：arXiv 周末不发批次，最新批次恒为**周五**；连续两轮共享同一批次，**必须靠去重而非时间窗**区分
 > 🟢 **建议加入 `math.NA`**（2026-11-07 命中 6 篇，质量最高）；`physics.comp-ph`/`cs.CE`/`math-ph` 亦有稳定高质量命中
 > 🔧 **去重必须固化**（2026-11-08 发现；2026-12-04 复核：本轮 10 篇与已有 1151 篇 ID 无重叠）：周末 arXiv 不发批次，连续多轮候选池重叠（11-06 收 24 / 11-07 收 12 / 11-08 初筛 30 → 仅 9 新增）；建笔记前须先扫 `01-Papers/` 建 arXiv ID 集合比对
+
+---
+
+### 2026-12-12（本次收录：**21 篇**，批次 Fri 11 Dec 2026）
+
+> 本轮为**周六**，arXiv 周末不发新批次，最新批次为 **2026-12-11（Fri）**；该批次的 cs.CE / math-ph / physics.comp-ph / physics.ao-ph 已由 **2026-12-10 轮**收录，本轮去重后仅 **physics.flu-dyn 尚余 21 篇**，全部收录（与库内 **1857** 个 arXiv ID **零重叠**）。
+> 📌 `cs.FL` 命中 4 篇，**连续第 10 轮确认为误标**，全部剔除。
+
+**⭐⭐⭐⭐⭐ RANS 闭合的两条相反路线（本轮最重主题）**
+- [[2026-12-12-arXiv-2612.16670-On-the-dynamical-information-proper-to-an-eddy-viscosity-formulation-and-its-representational-r]] — **涡粘的"表示能力天花板"**：**粘性-应变框架**以雷诺应力张量→湍流强迫→**强迫旋度**为三级反演目标，逐步滤掉与驱动平均流无关的信息；**不可达驱动分量** $\mathbf{f}_t^{\perp}$ ⇒ **不可消除的误差下限**（形式上限，非调参问题）；周期山丘流上**旋度匹配**给出最准速度恢复；反算子变弱处**降低涡粘涨落** ⭐⭐⭐⭐⭐
+- [[2026-12-12-arXiv-2612.16855-Unified-Second-Order-Differential-Closure-for-Mean-Velocity-Reynolds-Stresses-and-Wall-Shear-in]] — **外缘驱动的二阶微分闭合**（Qi Gao）：**32 参数**、仅 4 个输入（$u_e,\delta,dp_e/dx,\nu$）**同时**输出平均速度/雷诺应力/壁面剪应力；438 剖面 / 25 档案；留出仿真**摩擦速度误差 5.91%**（九模型最低，中位 3.17%）；壁面应力误差比动能涡粘适配器**低 1.8–3.7×**；风洞误差源于 **overlap-slope flattening** + 压力梯度历史；带符号摩擦误差 vs **积分形状因子滞后**相关 **0.95**（209 平面附着算例）⭐⭐⭐⭐⭐
+
+**⭐⭐⭐⭐⭐ 扩散模型用于湍流的两篇姊妹篇**
+- [[2026-12-12-arXiv-2612.16505-Spectral-Bias-in-Diffusion-Models-for-2-D-Turbulence-Signal-to-Noise-Analysis-of-High-Wavenumbe]] — **谱偏置的 SNR 理论**：DDPM 噪声谱 = 信号 + 噪声分解 ⇒ 波数-时间分辨 **SNR**；定义 **$k$-交叉波数 $k_c(\tau)$**（SNR=1）；模型按 $k_c$ 穿越顺序重建；**反直觉预测：$k_c$ 越快扫过某波数 ⇒ 重建误差越大**（涡量级联区）；**28 DDPM × 7 强迫 × 4 幂律调度器**，经验 $k_c$ 追踪解析**在几个波数内** ⭐⭐⭐⭐⭐
+- [[2026-12-12-arXiv-2612.17101-Non-unique-interpretations-of-turbulence-measurements-using-dynamics-guided-diffusion]] — **不可观测性的物理刻画**：**NS 引导的条件扩散模型**采样流态集合；不可观测结构与**涡量梯度产生强区域**、**慢的应变主导区域**相关；二维 Kolmogorov 流 $Re=400$ 粗粒化观测；把 DA 不唯一性从算法问题变为**传感器布点诊断工具** ⭐⭐⭐⭐⭐
+
+**⭐⭐⭐⭐⭐ LBM 电动力学：强离子分配的可落地处方**
+- [[2026-12-12-arXiv-2612.17116-Strong-ion-partitioning-at-diffuse-liquid-liquid-interfaces-in-lattice-Boltzmann-electrokinetic]] — **Scharfetter–Gummel 通量**（vs 谐平均）：Gibbs 转移能**高达 $30\,k_BT$**、界面约 4 格宽时仍**复现平衡**；**每流体步仅一次离子更新**；**均匀力下精确漂移**；最大稳定时间步由 **link 系数解析给出**；**落地仅换通量公式**；稳态离子输运 + 电渗流与参考解一致；投稿 J. Chem. Phys. ⭐ **工程可用性最高** ⭐⭐⭐⭐⭐
+
+**⭐⭐⭐⭐ PINN 零成本改进 / 交错 FSI 阻尼误差**
+- [[2026-12-12-arXiv-2612.16617-Improving-physics-informed-reconstruction-of-unsteady-flows-with-time-varying-normalization]] — **TVN 时变归一化**：稀疏观测估 $\mu(t),\sigma(t)$ 归一化，**$\dot\mu,\dot\sigma$ 显式代入变换方程**（漏掉 ⇒ 物理约束错）；Beltrami/Lamb–Oseen/圆柱绕流**所有变量** $L_2$ 误差低于未归一化与全局归一化；**训练成本与基线相同** ⭐⭐⭐⭐
+- [[2026-12-12-arXiv-2612.16105-Predicting-the-aerodynamic-damping-error-of-staggered-fluid-structure-coupling-in-turbomachiner]] — **交错 FSI 阻尼误差闭式**：扩展 Piperno–Farhat 能量分析到叶排；$\Delta\zeta/\zeta = -(2\pi/N)\cot\varphi$；**载荷预测器**（降二阶）+ **模态修正器**（消滞后）；SC10/SC11/Rotor 67：**0.8%**（阻尼）/ **0.5%**（近颤振带符号偏移）；⚠️ **无结构阻尼时交错耦合会反转稳定性结论** ⭐⭐⭐⭐
+
+**⭐⭐⭐⭐ 粘弹性壁滑移 / HB 射流 / 颗粒沉降**
+- [[2026-12-12-arXiv-2612.16063-Slip-induced-instability-and-transition-in-viscoelastic-channel-flow]] — **slip-PDI** 新壁面局域模态：**临界滑移长度**以上失稳，$Wi$ 与 $Re$ 区间**均变宽**；**关键对比**：常规 PDI 被惯性增强，而滑移诱导区 **$Re$ 有上界**；滑移使 Gorodtsov–Leonov 与中心模态**更不稳**；$Re\to0$ 下 **二维行波** → **展向失稳** ⭐⭐⭐⭐
+- [[2026-12-12-arXiv-2612.16284-Capillary-instability-of-incompressible-Herschel-Bulkley-free-cylindrical-jets-dynamic-shieldin]] — **$n=2$ 为临界边界**：$n>2$ ⇒ **有限最大穿透深度** + **绝对动态屏蔽屏障** + **撞击率流变反演**；共动单模能量模型 + 二维多模**变分不等式**；截断准则 $M\gg\lfloor1/\kappa\rfloor$、$O(M^{-2})$ 收敛至细长静态阈值 ⭐⭐⭐⭐
+- [[2026-12-12-arXiv-2612.16709-Inertial-particle-turbulent-settling-under-mean-flow-geometry-effects]] — von Kármán 实验 + Taylor–Green DNS；沉降随 **Stokes–Rouse 数由"增强"转"阻碍"**；两流差异 = **大尺度几何**（轨迹**取向统计**）；基于平均漂移 + **涨落各向异性**的统计模型**定量复现**两套数据取向分布 ⭐⭐⭐⭐
+
+**⭐⭐⭐ 降阶 / 传感器 / 量子 CFD / 理论**
+- [[2026-12-12-arXiv-2612.16643-Influence-of-polymers-on-coherent-vortices-in-2d-turbulence]] — **聚合物 × 二维湍流相干涡**：解析给出**卷绕-伸展过渡以下**聚合物应力张量在相干涡内的**第一项贡献** ⇒ **额外涡阻尼**；**底部摩擦**与**粘性**两种主导下**阻尼向涡中心增长** ⇒ **抑制涡中心相干速度**；二维逆级联框架 ⭐⭐⭐
+- [[2026-12-12-arXiv-2612.16871-Vorticity-of-Magnetohydrodynamic-Waves-in-a-Straight-Magnetic-Flux-Tube-with-a-Field-Aligned-Eq]] — **MHD 波涡度解析**：任意场/流剖面下的**涡度**、**位移旋度**与二阶方程；数值验证**日冕环类平衡**；**两个特征半径**——多普勒频移零点（仅依赖 $\omega$ 与流剖面）＋ 由**密度梯度与流梯度**共同决定者；两者处**场向涡度均非零**；多普勒频移零点是**规则点**（非经典临界层），仅对**相速低于流速**的波存在；另给**流广义化细管 kink 色散关系**与负能量波阈值 ⭐⭐⭐
+- [[2026-12-12-arXiv-2612.16124-Sensor-Aware-Proper-Orthogonal-Decomposition-for-Sparse-Linear-Reconstruction-of-High-Dimension]] — **SAPOD**：**传感器诱导度量**（逆噪声加权）构造 POD 基；系数误差界导出**三敏感度来源**（条件数/传感器不可见动力学/噪声）；广义特征值 + 快照实现；线性高斯下**同秩线性投影中最大化与测量的互信息**；PIV + 摆动翼 DNS + KS 方程验证 ⭐⭐⭐
+- [[2026-12-12-arXiv-2612.16714-Benchmarking-of-Quantum-Linear-System-Algorithms-for-Computational-Fluid-Dynamics-in-Aerospace]] — **QLSA 基准**：Newton × QLSA 混合流程（隐式 Euler 线性系统）；**HHL vs LuGo**（优化 QPE 构造）；1D 收缩喷管超声速流；态向量 + 有限 shots 双模拟器；**当前无实用加速**，价值在**可复现基准**；投稿 AIAA SciTech 2027 ⭐⭐⭐
+- [[2026-12-12-arXiv-2612.16047-Benchmarking-Quantum-Algorithms-for-the-Burgers-Equation-based-on-the-Lattice-Boltzmann-Method]] — Burgers 方程双路线：**QLBM 变体**（处理固有非线性）vs **Cole–Hopf 线性化 + 量子扩散步**（$\phi$ 热方程）；报告误差/资源/墙钟；强调**环境元数据规范**供长期比较 ⭐⭐⭐
+- [[2026-12-12-arXiv-2612.16623-A-Geometric-Approach-to-Eulerian-Vortex-Dynamics-from-Aristotelian-Material-Identity-to-Vortex]] — 从**亚里士多德物质同一性**出发：对称性 $\mathrm{Diff}(B)$ + 变分原理 ⇒ 材料动量方程；**Raychaudhuti 关系**给独立兼容方程定 $\Pi$；二者 Euler 化**独立地**分别导出**不可压 Euler 动量方程**与**压力 Poisson 方程**；降维到**涡丝**的 Hamiltonian–预辛方程 + **Rasetti–Regge** 项；79 页理论长文 ⭐⭐⭐
+- [[2026-12-12-arXiv-2612.16132-Theoretical-Analysis-of-Slender-Channel-Flows-with-Transverse-Injection]] — **SC-LAD** 横向注入：等截面 ⇒ 纵向动量增 ⇒ 多孔屏压差**逼近毛细泡点压力**（失效模式）；**变截面**调节"质量加入 vs 面积变化"竞争；两阶段闭合（细长**局部相似 ODE** → 多孔通道模型）；审查直通道标定经验剖面适用性 ⭐⭐⭐
+- [[2026-12-12-arXiv-2612.16470-On-the-instability-of-rotating-jets-and-the-stability-of-rotating-drops-for-incompressible-flui]] — **Delaunay 几何**构造旋转射流不稳定方向；**一个空间周期内 Morse 指数恰为 1**；证明旋转液滴在**体积 + 质心约束**下稳定；53 页理论 ⭐⭐⭐
+- [[2026-12-12-arXiv-2612.17251-Active-thermofluidic-transport-driven-by-living-microswimmers]] — **生物对流 + 传热**：FPE **一阶矩闭合** + 有限体积；识别**利于稳定生物对流流的游动条件**；**空间平均传热提升最高 31%**；局部 Nusselt 相应改变 ⭐⭐⭐
+- [[2026-12-12-arXiv-2612.16235-Numerical-investigation-of-concentration-and-finite-extensibility-effects-on-filament-thinning]] — **VOF + FENE-P** 压电拉伸流变（PEO 极稀溶液）；7 浓度 × 8 个 $L^2$；$L^2=3720$ 时复现实验的**"低浓度近似浓度无关 → 高浓度幂律增长"**转变 ⭐⭐⭐
+- [[2026-12-12-arXiv-2612.15970-When-can-the-evolution-of-a-finite-temperature-Lieb-Liniger-gas-be-approximated-by-Euler-hydrod]] — **CHD vs GHD**：**CHD 静止熵波在 GHD 无对应物**（等压扰动 CHD 静止、GHD 演化）；定义**熵波占比 $R$**，均匀温度密度脉冲下 **$R=1-c_L/c_P$** 闭式 ⭐⭐⭐
 
 ---
 
@@ -15,7 +58,9 @@
 > 📌 `cs.FL` 命中 2 篇（实数约束循环可判定性、分离单词状态复杂度），**连续第 9 轮确认为误标**，全部剔除。
 
 **⭐⭐⭐⭐⭐ LBM 谱结构（本轮最重主题：4 篇）**
-- [[2026-12-09-arXiv-2612.11195-STRT-Darcy-Spectral-Limitations-Pressure-Consistent]] — **刚性 Darcy 的谱障碍定理**：均匀动量因子 → $-1$ 而**交错 Nyquist 模态 → $+1$**（完全无阻尼）；对波数无关一步残差修正证明 $\mathrm{Res}_{m Nyq}=rac{2D_p}{\eta}\mathrm{Res}_{m unif}$ ⇒ **调参修不好**；补救 = 精确指数弛豫 $e^{-z}$ + 压力相容平衡 $\eta=c_s^2rac{2	anh(z/2)}{z}$（精确恢复 Darcy 迁移率，阻尼两刚性分支）；渗透率跳跃用守恒链接传递；bounce-back 壁面层定常**冻结** + 闭式通量亏损；Guo 方案 $z{=}200$ 突然启动面通量误差 **$+94\%\sim-88\%$ 振荡**，指数方案 **2 步内**达定常偏差；压力驱动启动首步超 Darcy 通量 $z/2$ → $	anh(z/2)$；**代码公开**（zenodo 24861866）；投稿 JCP ⭐⭐⭐⭐⭐
+- [[2026-12-09-arXiv-2612.11195-STRT-Darcy-Spectral-Limitations-Pressure-Consistent]] — **刚性 Darcy 的谱障碍定理**：均匀动量因子 → $-1$ 而**交错 Nyquist 模态 → $+1$**（完全无阻尼）；对波数无关一步残差修正证明 $\mathrm{Res}_{
+m Nyq}=rac{2D_p}{\eta}\mathrm{Res}_{
+m unif}$ ⇒ **调参修不好**；补救 = 精确指数弛豫 $e^{-z}$ + 压力相容平衡 $\eta=c_s^2rac{2	anh(z/2)}{z}$（精确恢复 Darcy 迁移率，阻尼两刚性分支）；渗透率跳跃用守恒链接传递；bounce-back 壁面层定常**冻结** + 闭式通量亏损；Guo 方案 $z{=}200$ 突然启动面通量误差 **$+94\%\sim-88\%$ 振荡**，指数方案 **2 步内**达定常偏差；压力驱动启动首步超 Darcy 通量 $z/2$ → $	anh(z/2)$；**代码公开**（zenodo 24861866）；投稿 JCP ⭐⭐⭐⭐⭐
 - [[2026-12-09-arXiv-2612.12953-CoSR-LBM-Inverse-Designed-Collision-Operator]] — **逆向设计 CoSR-LBM**：证明**局域单群 D2Q9 + 精确 Darcy 迁移率 ⇒ 谱半径被迫趋 1**（含辅助变量族的互补界）；解法 = **共流**应力 + **奇矩**双松弛块，刚性分支极限算子**两步幂零** ⇒ 一致阻尼界 $\mathcal{O}(z^{-1})$、谱半径 $\mathcal{O}(z^{-1/2})$；形式上恢复 NS–Brinkman；半无限壁匹配给弱/强刚性的**局部唯一**参数分支；ghost-filtered 单群对照证明**只滤该模态无用**；diffusive 加密二阶收敛 ⭐⭐⭐⭐⭐
 - [[2026-12-09-arXiv-2612.13466-Comparative-LBM-Elastodynamics]] — **四种弹性 LBM 首次统一并列对比**（矩链/多群 × 线性/非线性）：统一记号 + 相同算例 + 制造解（平面应变小应变极限）、周期/Dirichlet/Neumann/混合边界；**发现体格式误差与边界处理错误**；矩链方案在 $	au{=}0.5$ 达二阶一致（条件：不稳定性 < 离散误差）；矩链在 $
 u
