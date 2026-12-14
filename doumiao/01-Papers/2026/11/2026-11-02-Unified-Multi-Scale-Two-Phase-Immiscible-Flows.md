@@ -1,8 +1,8 @@
 ---
 type: paper
 created: 2026-11-02
-updated: 2026-11-02
-tags: [paper, fluid-rendering, siggraph-asia-2026, two-phase-flow, eulerian-lagrangian, SPH]
+updated: 2026-12-14
+tags: [paper, fluid-rendering, siggraph-asia-2026, best-paper, award, two-phase-flow, eulerian-lagrangian, SPH]
 status: processed
 domain: 流体渲染
 agent: doumiao
@@ -11,13 +11,17 @@ source: https://alexey.stomakhin.com/research/unifluids.html
 
 # A Unified Multi-Scale Method for Simulating Two-Phase Immiscible Flows
 
+> 🏆 **SIGGRAPH Asia 2026 Best Paper Award**（2026-12-08 官方公布；本条目于 2026-12-14 补记）
+> 📄 ACM DOI: [10.1145/3842566](https://doi.org/10.1145/3842566) · 作者版 PDF: [joel.wbn.se](https://joel.wbn.se/files/Publication-MixtureIntegrator/a-unified-multiscale-method-for-simulating-twophase-immiscible-flows.pdf)
+> 🎬 12 月 2 日在 "Technical Papers Best Paper Session" 发表
+
 ## 元信息
 
 | 字段 | 内容 |
 |------|------|
 | **标题** | A Unified Multi-Scale Method for Simulating Two-Phase Immiscible Flows |
 | **作者** | Joel Wretborn, Alexey Stomakhin, Christopher Batty |
-| **发表** | ACM Transactions on Graphics (SIGGRAPH Asia 2026) — 会议 2026-12-01~04, 吉隆坡 |
+| **发表** | ACM Transactions on Graphics (SIGGRAPH Asia 2026) — 会议 2026-12-01~04, 吉隆坡 · **🏆 Best Paper Award** |
 | **链接** | [项目页](https://alexey.stomakhin.com/research/unifluids.html) / [Physics-Based Animation 综述](https://www.physicsbasedanimation.com/2026/09/17/a-unified-multi-scale-method-for-simulating-two-phase-immiscible-flows/) |
 | **DOI** | 待 ACM DL 收录 |
 | **代码** | 暂未公开（Stomakhin 组惯例为后续开源） |
