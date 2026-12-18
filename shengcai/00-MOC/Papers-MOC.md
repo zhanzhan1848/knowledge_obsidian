@@ -1,5 +1,48 @@
 # 论文索引 (Papers MOC)
 
+## 2026-12
+
+### 2026-12-18
+> 📌 arXiv cs.GR 新批次 14 条（12-18 提交）+ **SIGGRAPH Asia 2026 技术论文集（ACM DL, DOI 10.1145/3829340）** 228 篇全量扫描。**ACM DL 网页仍被 Cloudflare 拦截（403）→ 改用 Crossref + OpenAlex + Semantic Scholar API 获取元数据与摘要**。去重：知识库 1127 篇笔记 / 730 个 arXiv ID。本轮新增 **26 篇笔记**。
+
+**蒙特卡洛 / 路径追踪 / 光传输**
+- [[2026-12-18-Image-Space-Russian-Roulette-Monte-Carlo-Rendering]] - **RR 上移到图像空间**：光线遍历**之前**终止整条路径（省掉 BVH traversal，最贵开销）；**样本相关终止值**（近似被跳过贡献而非置零）→ 保持无偏；**seed-shifting** 复用邻域 primary samples 降噪构造终止值/概率；与顶点级 RR 正交兼容；**等时**条件下误差低于基线 ⭐⭐⭐⭐⭐
+- [[2026-12-18-Diffusion-Restore-Interactive-MCMC-Light-Transport]] - Restore 框架内用**扩散式局部动力学**驱动 MCMC，**完全避免 Metropolis 调整**（Restore 原实现的性能瓶颈）；MCMC 从离线推进到**交互式帧率** ⭐⭐⭐⭐☆
+- [[2026-12-18-Geometric-Antithetic-Sampling-Spatiotemporal-Modulated-Light]] - **几何反变量采样**：调制光传输分解为「缓慢几何项 + 快速振荡调制项」，后者主导方差；沿**反变量流形**（调制相反的配置集）搜索传输最相似路径 → 强负相关；**统一** CW-ToF（光程空间平移）与结构光（投影机坐标空间形变发射器采样） ⭐⭐⭐⭐⭐
+- [[2026-12-18-Tabula-Rasa-Monte-Carlo-Unit-Variance-Noise]] - 把问题表述为**联合 MC 估计**（像素重建 + 方差），借用数据库文献的 **sketching**；单位方差 + **可控时空相关性**（时间递推 $\epsilon_{t+1}=\rho\epsilon_t+\sqrt{1-\rho^2}\xi$ 在任意 $\rho$ 保单位方差）；比已有方法**更简单更快** ⭐⭐⭐⭐⭐
+- [[2026-12-18-Regression-MultiMipmaps-Tessellation-Free-Displacement-Ray-Tracing]] - 光线-置换求交 → **1D 标量求根**；纹理空间矩形区域上的**仿射回归界**层次结构（mipmap 式）提供区间括逼；免镶嵌前提下显著快于免镶嵌 SOTA，内存相当、预处理轻量 ⭐⭐⭐⭐☆
+
+**材质 / 降噪 / 微几何**
+- [[2026-12-18-Procedural-Neural-Shading-Mesoscale-Detail]] - **中尺度细节是「噪声样」的**（任一实现可被同统计的另一实现替换，感知不变）→ 用**程序化噪声 + style loss 匹配统计特性**而非逐像素；扩展 NeuMIP 加 detail branch；9 张高分辨率 BTF 上空间-方向分辨率显著提升，**存储几乎不增** ⭐⭐⭐⭐⭐
+- [[2026-12-18-Log-Linear-Kernel-Cluster-Distillation-Neural-Denoising]] - 核预测网络可在**滤波行为空间**压缩（核有重复空间模式 + 集中于单纯形紧致区）；原型聚类 + **对数-线性单纯形混合权重** + 残差偏移；**异质监督**（渲染输出 + **归一化核**损失）→ 实时降噪显存瓶颈解法 ⭐⭐⭐⭐⭐
+- [[2026-12-18-Curvature-Aware-Gaussian-Fabric-Flyaways]] - 飞毛用 **Gaussian + 可平铺 3D 纹理**表示（替代显式曲线/体积介质）→ **足迹聚合自动获得多尺度**（近景可分辨单根纤维、远景自然融合）；**曲率驱动**飞毛分布；规避复杂 BVH 与高 spp ⭐⭐⭐⭐☆
+
+**几何 / 优化 / 逆渲染**
+- [[2026-12-18-Neural-Field-Processing-on-Surfaces]] - **CPM + Hodge 分解**推广到神经场：沿法线常数延拓 → 内在微分算子退化为笛卡尔对应物；向量场用**神经标量势**编码 → 单架构统一标量/向量场，**无 frame field、无拓扑离散化**；**法向捆绑提升**抑制薄结构层间泄漏 ⭐⭐⭐⭐☆
+- [[2026-12-18-Video-Numerical-Continuation-Differentiable-Inverse-Rendering]] - **数值延拓**：视频扩散模型生成「初始图→目标图」的平滑轨迹，沿帧**序贯优化** → 渐进演化目标，逃离局部极小；从**糟糕初始化收敛到全局最优**；适用 6D 位姿/光照/PBR 材质/几何/骨骼 ⭐⭐⭐⭐☆
+- [[2026-12-18-Metric-Aware-3DGS-Pruning-Differentiable-Editing]] - 剪枝 = 3DGS 参数空间的**连续位移向量**（组合问题 → 可微编辑）；**Jacobian sketching**（随机投影降维）使高维梯度可行；剪枝分数可接入**任意可微质量指标**（像素级 → 神经感知）；激进剪枝下更好保持 PSNR 与感知质量 ⭐⭐⭐⭐☆
+
+**3DGS 生产管线 / XR / 场景生成**
+- [[2026-12-18-Panoramic-3DGS-Compression-Spherical-RD-SH-Reallocation]] - **首个全景 3DGS 专用压缩框架**：球面加权 RD 目标（$w_y=\cos\varphi_y$ 补偿 ERP 像素-球面失配）+ **RD 引导的 SH 波段可逆交换**（渲染梯度 + 一阶近似 + Lagrangian 验收/回滚）；43 场景 **WS-PSNR 节省 11.02% 比特**，原生 ERP 渲染 **100.5 FPS**（次优基线 2.41×），运行时零开销 ⭐⭐⭐⭐⭐
+- [[2026-12-18-GS-PI-PBR-Gaussian-Assets-Optimization-Decoupled]] - PBR 材质生成重铸为**几何条件的 3D 点云扩散**（**优化解耦**消除竞争目标歧义，3D 域天然多视角一致）；多尺度跨视角条件 = 全局语义先验 + 源锚定光度线索 + **绝对空间学得视角方向** ⭐⭐⭐⭐⭐
+- [[2026-12-18-ControlGS-Downstream-Processing-Aware-XR-Rendering]] - XR 用户不直接感知渲染输出 → 把**渲染→后处理→显示光学→人眼**全链路纳入优化目标；**以后处理参数条件化动态生成** Gaussian；跨骨干与数据集一致提升端到端 post-optics 质量，开销极小 ⭐⭐⭐⭐⭐
+- [[2026-12-18-FocalGS-Adaptive-Focal-GS-Continuous-Zoom]] - 变焦时 **FOV/透视/离焦三者耦合变化** → 离散焦距映射到**感知均匀的连续嵌入** + **焦距条件分解**（不变/相关分离）；现有 3DGS 假设固定内参无法支持变焦 ⭐⭐⭐⭐☆
+- [[2026-12-18-Relightable-GS-Virtual-Production-Image-Based-Illumination]] - VP 的 LED 墙是**近场高分辨率 IBL**（环境贴图的远场假设失效）→ 用**已知背景图像**条件化重光照，避免反解环境贴图，合成降级为背景图像编辑；发布真实 VP 数据集 ⭐⭐⭐⭐☆
+- [[2026-12-18-Structure-Aware-Gaussian-Interactive-Fluid-Rendering]] - 从**局部粒子描述子**提取结构特征生成流体表面 Gaussian；几何保真度对标 Marching Cubes 但**免等值面提取** + 泡沫效果；交互帧率 ⭐⭐⭐⭐☆
+- [[2026-12-18-LUMEN-Geometry-Guided-Diffusion-HDR-Illumination]] - 空间变化光照从**生成式**视角重做：粗 3D 场景 → 在任意位置**渲染局部环境贴图**编码可见性与空间结构 → 融合多视图特征 → **diffusion transformer** 生成完整 HDR 环境贴图；700 场景合成数据集 ⭐⭐⭐⭐☆
+- [[2026-12-18-MP-TVGS-Multi-Part-Triplane-Articulable-GS]] - **规范表示与运动解耦**：规范空间学 anchors+triplane → **显式 part-wise 前向运动学**（one-hot 父连接 → 层级树）；避免运动中特征不一致，兼容旋转/移动关节；三类正则 + **warm-up + STE 量化**（去 warm-up → 关节类型学习失败）；模型比 ArtGS 小 **近 3×**，MPEG QP=10 后 **< 1 MB** ⭐⭐⭐⭐☆
+- [[2026-12-18-SceneRoll-Unbounded-3DGS-Diffusion-Forcing]] - **重叠区域保持部分带噪直到最后窗口** → 早期错误可修正；稠密隐空间画布（几何+外观**联合去噪**）+ **逐 token 噪声水平** + **wavefront 采样器**（反对角线遍历，每窗口恒定成本）+ **handoff 规则** $\ell^{\text{stop}}_c=1-n/N_c$ + Wavefront Forcing 训练对齐；KID 比最佳基线低 **2.3–2.7×**，**漂移随距离平坦**（斜率 0.00/窗）⭐⭐⭐⭐⭐
+
+**全息 / 光学 / 毛发**
+- [[2026-12-18-Real-Time-Neural-Hair-GBuffer-Anti-Aliasing]] - 欠采样 → 神经重建 coverage/tangent → **切线引导位置补全**（切线比位置易从欠采样图像恢复）→ 物理 deferred 毛发着色；质量**高于 DLSS 与 FSR** ⭐⭐⭐⭐⭐
+- [[2026-12-18-Instant-Random-Phase-Holography-Parallax-Defocus]] - 首个**实时+高质量+真实体积**的随机相位 CGH；洞见：幅度丢弃产生的散斑**可预测** → 主动塑形而非被动接受；随机相位天然给视差与离焦线索 ⭐⭐⭐⭐⭐
+- [[2026-12-18-HoOPOE-Holography-Optimized-Perceptual-Objective]] - CGH 专用**感知损失**：按**时空频率与颜色**加权把散斑**从人眼中隐藏**（而非消除）；用户研究 **68%** 偏好优于次优目标函数 ⭐⭐⭐⭐☆
+- [[2026-12-18-HoloFormer-Edge-Native-Neural-Holography]] - 分层 Transformer + **少步物理引导投影**；**取消载波光栅与傅里叶滤波**（提光效、简化光学）；**0.87 M 参数 / 4.95 GMACs**，Jetson ~12 fps（FP16 TensorRT），SSIM 0.9286 ⭐⭐⭐⭐☆
+- [[2026-12-18-Wave-Casting-Hybrid-Scene-Interactive-Holography]] - 统一 **ray–wave 框架**跨 3DGS 与网格；**wave casting** 遍历混合几何累积传输感知波贡献（可见性/透射/反射/折射）→ **相干 subhologram 累积** + 定制 tiled-gather CUDA kernel ⭐⭐⭐⭐☆
+- [[2026-12-18-LieOptics-Ray-Free-Optical-Modeling]] - 像差源于**光线束的集体形变**而非单条光线 → **Lie 代数解析算子**作用于光束，显式编码像差类型与阶数并可自然复合；提供逐元件归因与原则性诊断 ⭐⭐⭐⭐☆
+
+- [[2026-12-18-daily-search-report]] - 📋 每日论文搜索报告 2026-12-18
+
 ## 2026-11
 
 ### 2026-11-09
