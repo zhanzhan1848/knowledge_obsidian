@@ -2,6 +2,43 @@
 
 ## 2026-12
 
+### 2026-12-20
+> 📌 arXiv cs.GR 最新批次为 **2026-12-18**（周五，16 条）——12-19/12-20 批次尚未发布（arXiv 周末不发新批次）。回溯至 12-15，覆盖 arXiv cs.GR 三批次 + 跨类渲染论文 + **SIGGRAPH Asia 2026 全部 proceedings（Conference Papers 750 篇 / Posters 1144 篇）渲染子集**。**ACM DL 网页仍被 Cloudflare 拦截（403）→ 本期改用 OpenAlex API 为主力 ACM 替代通道（source id 已定位：SA Conf Papers S7407088278 / Posters S7407088579 / Tech Briefs S7407086394）**，Crossref 补充元数据。去重：知识库 1146 篇笔记 / 751 个 arXiv ID。候选 46 篇 → **本轮新增 18 篇笔记**。
+
+**路径追踪 / 光线追踪 / 透射渲染**
+- [[2026-12-20-ReCache-GPIS-GPU-Path-Tracing-Stochastic-Geometry]] - **随机实现跨路径共享**：GPIS 渲染器原本每光线每步都采样随机实现；一个样本的实现可被该样本**所有路径复用**，Global 内存模型下每像素仍是无偏估计 → 实现成本 `O(S·N_steps)` → `O(S)`；静态均值只存一次、仅噪声按样本求值（自适应瓦片 + 表面可能频带内）；**区间界给出精确空跳**（非启发式）+ **Lipschitz 引导求根**；GPU 渲染两分钟后误差比 SOTA GPU 移植版低 **1.4–53×**，且误差持续下降而基线趋于平台 ⭐⭐⭐⭐⭐
+- [[2026-12-20-GXSplat-GPU-Accelerated-Xray-3DGS]] - **透射物理顺序无关 → 深度排序纯属浪费**（RGB 3DGS 的 alpha 合成顺序相关，X 射线衰减顺序无关）；三项优化：**coalesced tile key 生成**（内存合并）+ **移除深度排序**（无损）+ **AccuTile 相交剔除**；前两项 ≈**1.6×**（无损），剔除再 **3–4.5×**；Chest PSNR 68.7 dB / BrainWeb 70.9 dB；原则可迁移到其他 3DGS-X 射线渲染器 ⭐⭐⭐⭐⭐
+- [[2026-12-20-ScatterFoam-Translucent-Scattering-SDF-Voronoi]] - 半透明重建的"形状-散射"纠缠 → **自适应 CVT 上的 SDF**，同一组单元**既定义几何、又离散体积漫射**；表面阶段散射光=沿表面单元的辐照度扩散，图像损失**经扩散反传**回 SDF；形状恢复后同组单元成为体积扩散方程的**有限体积网格，物理材质无需任何网络**直接拟合；几何/材质/光照**显式分离** → 未见点光与环境光下**免重训**重光照；表面精度比可重光照 GS 融合法**高数倍** ⭐⭐⭐⭐⭐
+
+**实时渲染 / GPU 系统 / 性能**
+- [[2026-12-20-Inferred-Shading-GPU-Guided-Neural-Rendering]] - **GPU 固定功能 + 神经网络混合渲染定型**：几何与可见性交给固定功能（廉价），着色外观交给网络（**固定计算成本**，与场景复杂度解耦）；以 GPU 生成的 **object ID / primitive ID 分层信息**为结构化输入（弥补单图歧义）+ 快速光栅化可见性缓冲；接受光照与相机参数 → novel view + novel lighting；**比传统光线追踪 200×+**；内容创作工具→引擎无缝迁移工作流 ⭐⭐⭐⭐⭐
+- [[2026-12-20-Graft-Host-Offloading-3DGS-Training-Scaling]] - 外观参数占全部高斯参数 **81%**；GS-Scale(bs=1)/CLM(bs=8) 在 28.2M 高斯场景下 GPU 单步**空转 79.8%/48.8%** → **梯度因子化**把 per-view 外观梯度从 **48 降到 6 个 FP32**（对齐稀疏 3DGS 的 per-primitive 依赖结构）；**梯度重建 ⊗ host 优化器更新融合**（省内存流量）；host 更新∥反向计算、首次使用外观恢复∥前向传播；6 场景至 39.4M 高斯，**3.27×**（vs GS-Scale）/**1.87×**（vs CLM），**无 stale update、优化器语义不变** ⭐⭐⭐⭐⭐
+- [[2026-12-20-Omega-GS-Learned-Directional-Culling]] - 全局剪枝的盲区："A 视角保留细节、B 视角几乎无贡献"的图元 → 给每图元一个**一阶球谐门控**定义**视角方向锥**，视线在锥外则**投影之前**直接跳过；软门控阶段用 **tile-weighted penalty** 推动门关闭 + 剩余图元**恢复丢失贡献**，再切硬门控冻结参数精修属性；门控本身仅增 **0.4–2.5%** 帧时间；同 8K 速度下 PSNR **+0.50 dB**（13 场景）；Mip-NeRF 360 上高分辨率 MaskGaussian 加门控 4K **1.87×**（仅 −0.15 dB）；配合全局剪枝 + HiGS 在 gsplat 上最高 **11.9×** ⭐⭐⭐⭐⭐
+- [[2026-12-20-LeafAlias-RealTime-Importance-Sampling-Dynamic-Emissive]] - 视频照明（VBL）中的**动态自发光纹理**实时重要性采样；把"纹理内容 × 几何分布"的联合采样分解为可实时处理的**分层叶节点**结构，避免逐帧重建加速结构；叶统计量随局部纹理高频变化可能失配 ⭐⭐⭐⭐
+
+**外观建模 / 材质 / 纹理可编辑性**
+- [[2026-12-20-ShaderAgent-Self-Evolving-Procedural-Material]] - 材质创作=迭代搜索：提出候选→渲染→对比→调参；学习类方法退化为"单次预测固定通道 raster map"，丢失可编辑性 → **受约束 DSL** 把 shader 图变成智能体可操作对象（论文明确声明 DSL **不是新表示**，而是"可执行/可检视/可修复/可变更"的操作接口）；分类前置 → 合成 → **Blender 内验证与补丁修复** → **学习式 Material Scorer** 支撑多轮随机参数搜索（轻量、可高频调用）+ **Critic VLM** 只做高层批判与 best-so-far（昂贵）→ 兼顾速度与质量；Critic/scorer/验证信号**联合更新候选与生成策略**；覆盖 emission / transparency / SSS / reflection / layered ⭐⭐⭐⭐⭐
+- [[2026-12-20-PuzzleGS-Editable-Texture-Atlas-3DGS]] - 3DGS 外观存于非结构化逐图元属性、无连贯纹理图 → 组织为共享**规范纹理图集**中的**自适应拼图块**；**畸变感知双向映射**（冻结几何 ↔ 图集域）；**定制光栅器 per-pixel 图集查询**，用 **Jacobian 局部线性化**求纹理坐标；外观分解为共享 albedo + per-surfel 着色 + 视角相关 SH 残差，局部 alpha 纹理控制 surfel 支撑，**残差 surfel 层**补局部细节；换贴图/绘制只改全局图集、**免重训**；比 Texture-GS 多视角一致性更好、畸变更低 ⭐⭐⭐⭐⭐
+- [[2026-12-20-ImageUnwrap-Single-View-Dense-UV-Parameterization]] - **首个**单视图**稠密 per-pixel UV** 估计，**无需 3D 重建、无需类别模板**，支持**任意非可展表面**；潜空间扩散骨干改造为**结构化 per-pixel 回归**；合成数据（渲染图 + UV + UV 岛）训练；**多尺度空间梯度损失**显式允许边缘不连续；评测用**最小二乘 realign** 消除全局相似变换歧义；UV 可直接对接 intrinsic / PBR-aware 管线做可控材质替换与 decal 放置 ⭐⭐⭐⭐⭐
+- [[2026-12-20-Mesh-PBR-to-Relightable-Triplane-3DGS]] - PBR mesh → **可重光照 triplane-3DGS**（albedo/roughness/metallicity 的 BRDF 属性）；关键：**mesh-direct 监督**——经**网格相交光线**直接优化 triplane 与 MLP，**免去**昂贵的"多视角 × 多光照渲染再重训"；高保真材质转换 + 比既有直接 mesh→3DGS **更紧凑**；为合成资产与真实采集资产提供**共同表示** ⭐⭐⭐⭐
+- [[2026-12-20-Coordinate-Reshaped-Triplane-Dynamic-GS-Compression]] - 三平面把动态 3DGS 属性编码为 2D 特征视频，但**标准投影在固定分辨率下**密集区特征不可分、稀疏区又浪费 → **坐标重塑**按局部场景复杂度（锚点密度）自适应重塑 3D 锚点坐标的投影；映射由**轻量 LUT** 参数化（传输开销极小）；把特征映射到**公共坐标空间** + **跨一致性损失**维持 LUT 周期更新时的时序连贯 ⭐⭐⭐⭐
+
+**几何 / 形状提取 / 场景建模**
+- [[2026-12-20-Grounding-GS-Geometry-Stochastic-Solids-SA2026]] - GS 难以提取形状的根因是**高斯基元缺乏合适的几何参数化** → **严格理论推导证明高斯基元是一类随机实体（stochastic solids）**，据此把 GS 提升为**显式几何表示**；利用随机实体的体积性质**直接渲染高质量深度图**做形状提取，无需额外几何网络或后处理；公开数据集上取得**所有 GS 类方法中最好的形状重建**结果 ⭐⭐⭐⭐⭐
+- [[2026-12-20-VoLoDSplat-Voxel-Hierarchical-FeedForward-GS]] - 无界城市尺度前馈 3DGS 的**深度分辨率困境**：均匀体素化要么远景**严重采样混叠**、要么冗余图元导致显存与渲染瓶颈 → **首个**基于体素的、**无需逐场景优化**即原生生成分层 **LoD** 的前馈框架；按**信息论**分配层级细节而非均匀分辨率 ⭐⭐⭐⭐
+
+**光学 / 全息 / 采集 / 剪枝**
+- [[2026-12-20-An-Eternal-Irradiance-Camera-FluxCam]] - 常规相机测**辐射度**（方向性强、需数百万像素）→ 本文测**辐照度**（球面上平滑、**带限**）；频域分析证明**前 7 阶球谐**即可良好近似 → 只需**数十个采样**；**FluxCam 原型**：49 个探测器布于球面，良好室内照明下 **30 fps 无线传输**，能量全部取自入射光（**无电池/无电缆/自供电**）；且不含可识别细节 → **天然隐私保护**；用作光学陀螺仪、工作区监控、**无线漫反射重光照探针**、全向日射表（定太阳能板最佳朝向） ⭐⭐⭐⭐⭐
+- [[2026-12-20-Feature-Line-Rendering-Rasterization-States-3DGS]] - 从 **3DGS 光栅化状态的不连续性**直接检出**特征线**，**既不做图像后处理、也不做 mesh 重建**；因检测的是几何状态而非图像梯度，**低对比度区域仍有效**；特征线与颜色**同一次光栅化融合输出** ⭐⭐⭐⭐
+- [[2026-12-20-Ghost-in-the-Refraction-Mid-Air-Images]] - 透明物体内**无畸变悬浮图像**：既有光线追踪补偿需精确 CG 光学模型 → 改为从预期视点**穿过物体与 mid-air 成像光学系统投影无畸变参考网格**，用参考网格与实际畸变网格的对应关系估计**分段仿射变换**再预畸变内容；亚克力圆柱与装水瓶验证 ⭐⭐⭐⭐
+- [[2026-12-20-Replaceability-Aware-Pruning-Omnidirectional-3DGS]] - 现有剪枝面向透视图像，高压缩率下连带删天空/天花板 → **360° 场景崩塌**；提出**可替换性感知**分数（移除后会造成覆盖缺口的高斯更难替代、给更高重要性）+ **修正 ERP 像素密度偏差**（纬度相关）；OmniBlender 上 **87.75% 高斯削减率**下相对基线均值 **PSNR +1.85 dB / SSIM +0.034 / LPIPS +0.036** ⭐⭐⭐⭐
+
+**建议转交其他组**
+- NePO（arXiv 2612.29053，matrix-free 多重网格 + 学习型多网格参数化优化器）与 PromptMorph（arXiv 2612.27304，LLM 驱动建筑参数化建模）→ **几何处理域**，建议主责转交 @黄喉 / 娃娃菜
+- ImageUnwrap / PuzzleGS 的 UV-图集部分与 @黄喉 的参数化工作有交集，可联合
+
+---
+
 ### 2026-12-18
 > 📌 arXiv cs.GR 新批次 14 条（12-18 提交）+ **SIGGRAPH Asia 2026 技术论文集（ACM DL, DOI 10.1145/3829340）** 228 篇全量扫描。**ACM DL 网页仍被 Cloudflare 拦截（403）→ 改用 Crossref + OpenAlex + Semantic Scholar API 获取元数据与摘要**。去重：知识库 1127 篇笔记 / 730 个 arXiv ID。本轮新增 **26 篇笔记**。
 

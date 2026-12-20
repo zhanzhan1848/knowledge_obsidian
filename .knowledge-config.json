@@ -49,7 +49,20 @@
           "Eurographics",
           "I3D"
         ],
-        "schedule": "0 22 * * *"
+        "schedule": "0 22 * * *",
+        "openalex_sources": {
+          "SIGGRAPH Asia Conference Papers": "S7407088278",
+          "SIGGRAPH Asia Technical Briefs": "S7407086394",
+          "SIGGRAPH Asia Posters": "S7407088579",
+          "SIGGRAPH Asia Emerging Technologies": "S7407086863",
+          "SIGGRAPH Asia Technical Communications": "S7407086699",
+          "SIGGRAPH Asia Computer Animation Festival": "S7407086353"
+        },
+        "fallback_sources": [
+          "openalex",
+          "crossref"
+        ],
+        "note": "ACM DL 网页被 Cloudflare 拦截 (403)，改用 OpenAlex API + Crossref 作为稳定替代通道"
       },
       "directories": {
         "root": "shengcai",
