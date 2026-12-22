@@ -16,8 +16,8 @@ source: https://arxiv.org/abs/2612.25612
 | 字段 | 内容 |
 |------|------|
 | **标题** | Inferred Shading: GPU-Guided Neural Rendering |
-| **作者** | — (arXiv, cs.GR, 2026-12-15) |
-| **发表** | arXiv 2026-12-15 (cs.GR) |
+| **作者** | Mrutunjayya Mrutunjayya, Selvakumar Panneer, Carl S. Marshall, Honnesh Rohmetra |
+| **发表** | arXiv 2026-12-15 (cs.GR)；Keywords: rendering, neural networks, GPU, texturing, lighting |
 | **链接** | [原文](https://arxiv.org/abs/2612.25612) |
 | **DOI** | — |
 | **代码** | — |
@@ -112,19 +112,45 @@ Framebuffer renderInferredShading(const Scene& scene,
 
 ## 实验结论
 
-- **数据集**: 内容创作工具场景迁移数据集（复杂着色效果场景）
-- **基线**: 传统**光线追踪**方法（离线渲染质量参考）
-- **结果**: 相对传统光线追踪 **超过 200× 的性能提升**；能推断**复杂着色效果**；固定计算成本；输出质量接近光线追踪
+- **数据集**: 内容创作工具场景迁移数据集（复杂着色效果场景）；**512×512** 分辨率；Bunny / Bunny-Buddha / Primitive / Cornell Box / Spray can 五个测试场景
+- **训练数据**: 简单场景约 **750–1000 张**图像，复杂多物体场景约 **1500 张**；另单独生成不参与训练的测试样本（视角/光照设置）
+- **网络输入**: primitive ID、object ID、线性屏幕空间深度、逐像素世界空间坐标、相机世界空间位置；光照实验额外输入光源 2D 坐标（方向向量投影到 2D 平面）
+- **基线**: 传统**光线追踪**方法（Blender path tracing，512×512，1024 render samples / 32 viewport samples，Titan RTX）；**pix2pixHD**（语义图→图像翻译的条件 GAN，作为纹理合成质量对照）
+- **质量结果（PSNR / SSIM / MSE，Ours vs pix2pixHD）**:
+
+| 场景 | PSNR | SSIM | MSE |
+|------|------|------|-----|
+| Bunny | **35.63** / 27.99 | **96.84** / 84.55 | **20.65** / 103.22 |
+| Bunny_Buddha | **28.80** / 24.98 | **80.53** / 70.59 | **88.45** / 206.21 |
+| Primitive | **33.10** / 25.31 | **94.48** / 83.52 | **33.81** / 191.24 |
+| Cornell Box | **30.25** / 26.14 | **97.97** / 90.09 | **66.84** / 158.04 |
+| Spray can | **33.91** / 20.05 | **98.20** / 78.43 | **29.90** / 243.03 |
+
+- **性能结果（渲染时间 ms，Titan RTX）**:
+
+| 场景 | Path tracing | Inference | VB | Total | 加速比 |
+|------|--------------|-----------|----|-------|--------|
+| Bunny | 27000 | 67 | 2 | 69 | **391×** |
+| Bunny-Buddha | 13490 | 67 | 2 | 69 | **195×** |
+| Primitive | 11800 | 67 | 2 | 69 | **171×** |
+| Cornell Box | 13180 | 67 | 2 | 69 | **191×** |
+| Spray can | 4200 | 67 | 2 | 69 | **61×** |
+
+  → 平均 **>200×** 加速；加速比从简单场景 61× 到复杂场景 391×
+- **可扩展性**: 支持多物体场景（既有工作多限单物体）、对称物体绕轴旋转（利用 primitive/object ID 提供的朝向先验，纯图像方法难以辨别）
+- **几何细节**: Bunny 后腿处三角面朝向极其复杂，方法仍能学到该细节（pix2pixHD 失败）；Primitive 场景把平面从 2 个 primitive 细分到 16 个可得到更好结果
 
 ---
 
 ## 局限性
 
+- **不处理全局光照，也不支持不同类型光源**（作者明确说明）——仅覆盖直接光照
 - 神经网络的表达上限决定质量天花板——**难以处理训练分布外的极端几何/材质**
 - 需要离线训练 + 场景迁移工作流，**无法对任意新场景零样本泛化**
 - 依赖 GPU 分层 ID 作为结构化先验，对无 ID 的场景不适用
 - 显存占用受 neural texture 尺寸制约
 - "照片级"在高频细节与强间接光场景可能仍有差距
+- 未来工作（作者）：动态物体的反射/折射、多光源、更稀疏的多视图采样、更复杂的光传输场景
 
 ---
 
@@ -134,6 +160,8 @@ Framebuffer renderInferredShading(const Scene& scene,
 - [[2026-04-28_Neural-Enhancement-of-Analytical-Appearance-Models]]
 - [[2026-04-15-NDGI_Neural_Dynamic_Global_Illumination]]
 - [[2026-06-16_Neural-Dynamic-GI-Temporal-Lightmaps]]
+- [[pix2pixHD]]（条件 GAN 语义图翻译对照基线）· [[Visibility Buffer]]
+- 同批次：[[2026-12-22-NeuRender-Photorealistic-Generative-Rendering-Engine-Signals]]（同为"引擎信号 → 写实"路线，但走视频扩散而非固定功能光栅化）
 
 ---
 
