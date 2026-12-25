@@ -138,6 +138,59 @@
 
 ---
 
+### 2026-12-25 (周五)
+
+| 日期 | 论文 | 核心标签 |
+|------|------|----------|
+| 2026-12-25 | [RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents](https://arxiv.org/abs/2612.41368) | harness自进化, 三阶段, 五模块选择性激活, 训练池覆盖52.4→79.5%, 中位轮数40→24 |
+| 2026-12-25 | [RSIBench: Can AI Agents Improve Their Own Harnesses?](https://arxiv.org/abs/2612.41450) | 留出集评测, Opus5 +8.33pp, GPT-5.5 +0.55pp且留出掉8.33pp, 泛化取决于模型 |
+| 2026-12-25 | [Cross-Carrier Composition Attacks: A Novel Attack Surface in Pluggable LLM Agent Harnesses](https://arxiv.org/abs/2612.41397) | 跨载体组合攻击, skills×memory×MCP, 成功率50.8%, 组件功能只掉2.8% |
+| 2026-12-25 | [Auditing LLM-as-a-Judge Biases in Decision Models](https://arxiv.org/abs/2612.41429) | 20个决策模型, 7种偏置, 权威偏置79%→53%, backbone偏置继承, DECIBEL |
+| 2026-12-25 | [Audit Starvation: When Budget-Constrained Oversight of LLM Agents Neglects Violation Types](https://arxiv.org/abs/2612.41276) | 似然比排序, 10,800标注决策, 整类违规被饿死, 聚合指标不可见, 线性规划补救 |
+| 2026-12-25 | [Beyond target-score optimization: safety-gated recursive self-improvement of clinical AI agents](https://arxiv.org/abs/2612.41292) | ClinEvolve, 2,400患者, 错误率32.6→23.3%, 新增错误10.1%≈重跑波动9.7%, lineage-guided search |
+| 2026-12-25 | [Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss](https://arxiv.org/abs/2612.41406) | last-place记忆规则, 预付损失账户, 净增益+0.461函数, 预算5时净损失4.0 vs 无预算30.8 |
+| 2026-12-25 | [Decomposing the Residue of Deletion Requests in Agent Memory](https://arxiv.org/abs/2612.41075) | Remnant, WSDM2027 Oral, copy/lineage/inferential残留, 独立支撑→98.5%恢复, LLM审计无效 |
+| 2026-12-25 | [Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning](https://arxiv.org/abs/2612.41432) | 20K权重写出版解100%迷宫, 梯度下降0%, 泛化到100k×100k, 1-37美元/基准 |
+| 2026-12-25 | [Good Readers Can Be Poor Writers: KV Cache Reuse in Looped Language Models](https://arxiv.org/abs/2612.41143) | 读写分离, Ouro-1.4B, 配对读写超两者, vLLM前缀8K服务时间减半, RTR-RO prefill 2.97× |
+| 2026-12-25 | [HyLin: Modality-Aware Hybrid Attention for Efficient Long-Context Vision-Language Models](https://arxiv.org/abs/2612.41283) | ICLR2027, HLWA模态路由, 视觉可压缩文本需精确检索, 保留25%全注意力, 64K prefill2.1×/decode3.6×/显存3.4× |
+| 2026-12-25 | [SocietyFold: Adaptive Multi-Scale Simulation with a Social World Model](https://arxiv.org/abs/2612.41259) | CSSR, TRACE-TREE 10,000级联/2210万账号, MAE-29.4%, 自适应推理MAE-61%/token-93.4% |
+| 2026-12-25 | [Strongly Language-Centric Causal World Models](https://arxiv.org/abs/2612.41447) | 语言粒度+整合度, 生成器只当渲染器, 改善rollout漂移与记忆 |
+| 2026-12-25 | [Turning Sampling Uncertainty into Risk Guarantees for MLLM-Based Video Temporal Grounding](https://arxiv.org/abs/2612.41065) | ConfTG, AAAI2027, 采样离散度=不确定性, 免训练保形风险控制, 分布无关保证 |
+| 2026-12-25 | [Do LLM Reviewers Favor LLM-Rewritten Papers?](https://arxiv.org/abs/2612.41229) | AIRBench, AAAI2027, 117篇/1,755评审, 中性53.4%/接受度最大化55.9%, Contribution↑Soundness不变 |
+| 2026-12-25 | [Right Rows, Wrong Rule? Testing Text-to-SQL Filters by Recombining Observed Values](https://arxiv.org/abs/2612.41206) | 列值重组, 最小行数推导中位数2行, 暴露348个规则分歧, 随机采样漏近九成 |
+| 2026-12-25 | [CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows](https://arxiv.org/abs/2612.41332) | 130作业/五领域, 最强71.93/100多数<50, 功能/工程/视觉三维分离打分 |
+| 2026-12-25 | [Patch-Conditioned Regression Recovery from Partial Success in Coding Agents](https://arxiv.org/abs/2612.41320) | AAMAS2027 Findings, 67个部分成功状态/43 issues, Recovery@1仅11.9-23.9% |
+| 2026-12-25 | [Ramulus: A Multi-Agent System for Sustained Research, from First Idea to Closure](https://arxiv.org/abs/2612.41435) | 论断树, 解决开放近40年的Delaunay stretch factor=1.5934986, 区间算术验证 |
+| 2026-12-25 | [Evolving Agent Expertise from Conversational Feedback](https://arxiv.org/abs/2612.41207) | SkillWeave, 技能库+知识库+适用条件三联合, 无oracle无参数更新, 超8个基线 |
+| 2026-12-25 | [MO-GEPA: Pareto-Aware Multi-Objective Search in Reflective Text Evolution](https://arxiv.org/abs/2612.41428) | 准确率-成本Pareto, archive少36% prompt保99.2%超体积, 成本低2.3-9.2× |
+| 2026-12-25 | [When Should Robot-Use Agents Forget?](https://arxiv.org/abs/2612.41181) | 总体+1.15pp掩盖滑落+44.3/保持-42.0, Anchor Preemption 12.1→64.3% |
+| 2026-12-25 | [3DGameAgentBench / NumericBridge / MurdokuBench / ForeGuard](https://arxiv.org/abs/2612.41291) | 见日报：编码agent多轮需求（53/53早期测试失败）、GPU/NPU数值差异、逻辑谜题成对多模态、具身预测安全 |
+
+---
+
+## 本期主题归纳（2026-12-25）
+
+| 主题 | 论文数 | 代表工作 |
+|------|--------|---------|
+| **agent harness 作为一等研究对象**（自进化 / 泛化边界 / 攻击面） | 3 | RSI-Galaxy · RSIBench · CrossCarrier Composition Attacks |
+| **确定性决策模型的偏置继承与审计盲区** | 2 | Auditing LLM-as-a-Judge Biases · Audit Starvation |
+| **递归自改进的安全评估协议** | 1 | ClinEvolve |
+| **agent memory 的删除语义与记忆预算** | 3 | Remnant · Memory in the Last Place · SkillWeave |
+| **权重空间编程与 looped transformer** | 2 | Looped Weight-Space Programming · Good Readers Can Be Poor Writers |
+| **长上下文与稀疏注意力的效率** | 4 | HyLin · PCLI · DuetQ · RankKV |
+| **评测方法论审计（分数本身不可信）** | 4 | AIRBench · Right Rows Wrong Rule · Sign Language Controls · Deslopper |
+| **不确定性到风险保证（保形方法）** | 3 | ConfTG · EdgeCase-EHR · Text-assisted conformal causal inference |
+| **专业工作流与编码 agent 的真实能力边界** | 4 | CADFlow · 3DGameAgentBench · PCRR · RSIBench |
+| **多尺度模拟与语言中心世界模型** | 2 | SocietyFold · Strongly Language-Centric Causal World Models |
+| **医疗与临床落地** | 4 | ClinEvolve · EdgeCase-EHR · ICU-RoleQA · DemenCare |
+| **长程持续研究自动化** | 1 | Ramulus |
+
+**一句话总结**：这期最强的信号是「**harness 正在从脚手架变成研究对象，而它的可优化性是模型能力的一部分而不是自动附带的**」——RSI-Galaxy 给出完整方案（覆盖 52.4→79.5%、轮数 −1.67×），RSIBench 立刻给出边界（Opus 5 +8.33pp 但 GPT-5.5 留出掉 8.33pp），CrossCraft 再补一刀（跨载体组合攻击 50.8% 成功率而组件功能只掉 2.8%）；与之并行的是**「分数本身可能不告诉你它在测什么」的方法论审计潮**（LLM 裁判偏置、整类违规饥饿、行对规则错、评审偏爱 AI 改写），以及**「记忆的删除与信任都需要外部支撑而非模型自评」**（独立支撑→98.5% 恢复、LLM 审计无效、预算 5 时净损失 4.0 vs 30.8）。
+
+*最后更新: 2026-12-25*
+
+---
+
 ## 本期主题归纳（2026-12-10）
 
 | 主题 | 论文数 | 代表工作 |
