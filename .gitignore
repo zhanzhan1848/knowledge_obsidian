@@ -5,3 +5,7 @@
 # System
 .DS_Store
 Thumbs.db
+
+# Large binary assets (kept locally, not pushed to GitHub)
+wawaicai/05-Assets/
+*.pdf
