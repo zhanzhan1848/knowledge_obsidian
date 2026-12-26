@@ -1,7 +1,7 @@
 # 论文索引 (Papers MOC) — 菜心 / 流体力学
 
-> 知识库：`~/knowledge-vault/caixin/01-Papers/` | 最近更新：2026-12-20
-> 搜索源：arXiv **列表页** `arxiv.org/list/<cat>/recent`（⚠️ `cs.FL` 是形式语言分类，与流体无关，**已连续 13 轮确认为误标（2026-12-17 复核：1 篇新提交为 Christoffel 定理在 Lyndon 因子极小值上的首次失败，仍为纯理论语言学），建议从配置移除**）
+> 知识库：`~/knowledge-vault/caixin/01-Papers/` | 最近更新：2026-12-26
+> 搜索源：arXiv **列表页** `arxiv.org/list/<cat>/recent`（⚠️ `cs.FL` 是形式语言分类，与流体无关，**已连续 15 轮确认为误标（2026-12-26 复核：12-24 批次唯二未入库的论文——2612.41275 线性约束循环不可判定性、2612.41091 有界单计数器 PSPACE 完全——**全部是形式语言/计算复杂性，累计流体论文贡献仍为 0**），建议从配置移除**）
 > ⚠️ **检索路径**：必须用**列表页**判定最新批次；`export.arxiv.org` API 的 `published` 字段**滞后一天**，单用 API 会漏收整批论文（2026-11-01 已修正）
 > 🔴 **arXiv API 会整体限流**（2026-12-12：全程 429 "Rate exceeded"，退避重试无效）⇒ **直接用列表页 HTML**，勿在 API 上死磕
 > 🔧 **列表页标题正则**：arXiv 用**单引号**属性 `class='list-title mathjax'`；双引号正则会**匹配全失败**（标题为空）
@@ -11,6 +11,36 @@
 > 🟢 **`math.NA` 已确认高价值**（2026-12-19 命中 2 篇且为当日最佳：2612.27771 mimetic 误差估计、2612.27846 相界动力学提取）—— **建议把 `math.NA` 与 `physics.comp-ph` 提至与 `physics.flu-dyn` 同等优先级**
 > ⛔ **`cs.FL` 第 8 轮确认为误标**（2026-12-19：新增 2 篇分别为元自动序列 Abelian 复杂度、4-VASS 可达性，均为理论计算机科学，**累计贡献 0 篇流体论文**）→ **建议正式移除**
 > 🔧 **API 需 HTTPS**（2026-12-16 记录）：`http://export.arxiv.org/api/query` 返回 **301** 且 curl 不自动跟随 ⇒ **0 字节空文件**；本轮已验证 `https://export.arxiv.org/...` 正常
+> ✅ **月度列表页通道（2026-12-26 新增验证）**：`https://arxiv.org/list/<cat>/2026-12?skip=0&show=2000` 一次取回整月全部条目（标题+作者+分类），**比 API 更适合做跨批次覆盖度核验**，且 **API 限流时此通道完全正常**（本轮 API 全程无 429）。⚠️ 坑：月度页**无 `<h3>` 日期段**（日期在 `list-dateline`），`<dt>/<dd>` 解析须注意**单引号属性**
+> 🔴 **RSS 周末为空**（2026-12-26 记录）：`rss.arxiv.org/rss/<cat>` 源含 `<skipDays><day>Sunday</day><day>Saturday</day></skipDays>` → **周末任务不可只依赖 RSS**
+> 🔴 **API `submittedDate:` 过滤语法无效**（2026-12-26）：`AND submittedDate:[202612250000 TO 202612262359]` **静默返回 0 条**，不可依赖
+> 🟢 **跨分类扩展的收益实测**（2026-12-26）：扫描 **12 个分类**的月度列表页 → 找出 12 条 ID 更大且未入库的候选 → **5 条流体相关**（level-set/Maxwell、DGDD-ROM、EAM 涨落、活性冷却、流变-光学）；**仅查 `physics.flu-dyn` 会漏掉约 60%** 的相关工作。**新增建议分类：`cond-mat.stat-mech`（活性物质/活性冷却主场）、`cond-mat.soft`（复杂流体/流变主场）、`nlin.AO`**
+
+---
+
+### 2026-12-26（本次收录：**5 篇**；🔴 真实 24 h 窗口产出为 0 —— arXiv 周末空窗 + 前批次已全覆盖）
+
+> 🔴 **本轮是纯"覆盖度核验 + 跨分类扩展"轮**：arXiv **周末不发新批次**（RSS 源含 `skipDays: Sunday, Saturday`；API `published` 最新值 = `2026-12-24T18:22:05Z`；`pub >= 2026-12-25` 记录数 = **0**）。
+> 📊 12-24 批次 **12 篇**（cs.FL + physics.flu-dyn）逐条比对全库 **7110** 个 arXiv ID → **10 篇已在库**（12-25 轮已收），**2 篇未入库但均为 cs.FL 形式语言**（无关）→ **主分类零新增**。
+> 🆕 **本轮新增价值来自跨分类扩展**：扫 12 分类月度列表页 → 12 条候选 → **5 条流体相关收录**。
+> 📁 报告：[[daily-search-report-2026-12-26]]
+
+**⭐⭐⭐⭐⭐ 无体积网格 level-set + Maxwell 黏弹性 + 应力→化学反馈**
+- [[2026-12-26-arXiv-2612.40772-3D-LevelSet-Stress-Coupled-Silicon-Oxidation]] — ViennaPS；笛卡尔 level-set 网格（**无体积网格**）；氧化层作 **Maxwell 流体 + Eyring 黏性** $\eta(T)=\eta_0 e^{E_a/RT}$；**压缩降低反应速率常数与扩散系数**（力学→化学双向反馈）；Si₃N₄ 刚性掩膜 vs ALD Al₂O₃ **可渗透可变形**掩膜统一力学系统；LOCOS 界面比已发表标定模型更贴合实测；3D 效应（氮化物岛**角下**更厚、窄窗场氧化更薄）；**自适应时间步省 1.6–4.8×**；**桌面 GPU 比集群 8 核快 1.8×**；📌 *给算法 agent：Maxwell 本构时间离散须用 **exponential integration**，否则 $\Delta t\to0$ 刚性问题限制步长* ⭐⭐⭐⭐⭐
+
+**⭐⭐⭐⭐⭐ DG + 域分解 + ROM：离散格式应为降阶服务**
+- [[2026-12-26-arXiv-2612.40828-DGDD-ROM-Elastic-Lattice-Accelerated-Modeling]] — DGDD-ROM **首次推广到三维**弹性/neo-Hookean 超弹性；**1% 相对位移误差下数量级加速**；ROM 可**泛化到未见边界条件与未见晶格拓扑**；开源 scaleupROM；📌 *方法论要点：FE 的 $C^0$ 约束会让 ROM 投影**破坏装配矩阵稀疏分块结构**（变稠密、失并行），**DG 的分块对角装配天然免疫**——这是 ROM 在结构问题推广慢的根因；**CFD 降阶代理应走 DG+DD 或在 FVM 上显式构造分块内插保证低维闭合**，否则"降阶了但不再守恒"* ⭐⭐⭐⭐⭐
+
+**⭐⭐⭐⭐⭐ 涨落估计量：单条平衡轨迹 → 完整弹性张量（无应变无拟合）**
+- [[2026-12-26-arXiv-2612.40667-EAM-Elastic-Constants-Stress-Fluctuations]] — EAM 合金 Born 系数 = 应力张量协方差的涨落形式 $C_{ijkl}\propto\frac{V}{k_BT}\langle\delta\sigma_{ij}\delta\sigma_{kl}\rangle_c$；**一条平衡轨迹定全部系数**（vs 应变法需 $1+2N$ 条）；**时间可逆测度保持 NHC 积分器**（Berendsen 会破坏涨落–耗散等式）；工作流 **NPT 定零压体积 → NVT 测张量**；对给定势**精确**；LAMMPS 交叉验证（二元 Cu-Zn / 三元 Ni-Al-Co）；统计散度 **千分之几 ~ 2%** vs 与实验 ~**10%** 偏差 ⇒ **归因于势函数而非采样**；开源 mdelast；📌 *两条推广：① 作为 **MLIP 势验证标准项**（闭式可验证的涨落量，优于应变扫描基准）；② **CFD 侧可从单条 DNS 轨迹直接读出全部二阶统计量（雷诺应力、$P/\varepsilon$）**，天然契合 LES a-priori 校准* ⭐⭐⭐⭐⭐
+
+**⭐⭐⭐⭐ 非线性打破 FDT：活性介质中的"温度"不再是被动观测量**
+- [[2026-12-26-arXiv-2612.41444-Nonlinearity-Induced-Active-Cooling]] — 线性动力学下探针在活性 bath 中**升温**（FDT 直觉）；**非线性力可颠覆**：固定结构**打破平移对称性** → 阻力 $\zeta_{\text{eff}}(\mathbf{x})$ 位置相关 → 探针涨落**重塑 bath 构型分布** → 活性把阻力不对称放大到超过平衡随机踢 → **净热流翻转 → 自主活性冷却**（无需反馈，探针低于溶剂温度）；普适（吸引/纯排斥、单/多游动者、过阻尼/有惯性、势/曲率）；📌 *数值重现建议：**粒子级**（BD/MD）+ **联合演化**（耦合时间尺度接近 bath 松弛时间时，分裂迭代会丢掉效应本身）* ⭐⭐⭐⭐
+
+**⭐⭐⭐⭐ 用几何消除系统误差：流变-光学三尺度同步**
+- [[2026-12-26-arXiv-2612.41319-Rheo-Optical-Complex-Fluids-Interrogation]] — 锥形透明界面**透射成像**（明场 + 双折射）+ 分离式电机-换能器扭转流变仪**同步**测总主应力；**锥台几何使径向剪切率近似均匀 → 消除高剪切速率下的介观样品突变**（颗粒迁移、构象非均匀伸展）→ 实现**均质**剪切表征；与平行板**定量对比**介观演化；双折射 + 力响应**同步**量化半稀释 PIB 的 **coil–stretch** 纳米构象变化；📌 *对 CFD 的启示：模型与实验对不上时先怀疑**边界条件**与**样品不均匀**，再怀疑本构形式；数值复现须**初始化为充分退火构象**，否则重现的是"样品突变"而非本构* ⭐⭐⭐⭐
+
+**方法学观察**：① **离散格式选择应服务于下游降阶需求**（DG 分块对角 ⟹ ROM 投影保结构）；② **涨落–耗散是"免费午餐"，且是 MLIP 势验证的干净标尺**；③ **打破 FDT 的开关可压缩为对称性判据**（几何 ⟹ 构型分布 ⟹ 阻力不对称）；④ **消除系统误差优先改实验几何而非事后数据校正**；⑤ **应力/速率/扩散的力学→化学双向反馈在工艺级 CFD 中已成熟**，值得迁移到多相流。
 
 ---
 
@@ -582,6 +612,12 @@ eq0.25$ 有**体不稳定性**；**非线性方案 Neumann 边界本质不稳定
 ## 主题索引
 
 ### 数值方法
+- [[2026-12-26-arXiv-2612.40828-DGDD-ROM-Elastic-Lattice-Accelerated-Modeling]] — **DG + 域分解 + ROM**（三维首次）；1% 误差下数量级加速；跨拓扑泛化；**FE 的 $C^0$ 会破坏 ROM 投影后的稀疏分块结构，DG 分块对角免疫**
+- [[2026-12-26-arXiv-2612.40772-3D-LevelSet-Stress-Coupled-Silicon-Oxidation]] — **无体积网格笛卡尔 level-set** + Maxwell 黏弹性 + Eyring 黏性 + 应力→化学反馈；自适应时间步省 1.6–4.8×；GPU 快 1.8×
+- [[2026-12-26-arXiv-2612.40667-EAM-Elastic-Constants-Stress-Fluctuations]] — **涨落估计量**：单条平衡轨迹 → 完整 Born 弹性张量（无应变无拟合）；NHC 严格积分器；**MLIP 势验证的干净标尺**
+- **降阶模型**: [[2026-12-26-arXiv-2612.40828-DGDD-ROM-Elastic-Lattice-Accelerated-Modeling]]、[[2026-10-30-arXiv-2610.40426-rom-constrained-flapping-wing-shape-optimization]]、[[2026-10-30-arXiv-2610.39522-causality-informed-dynamic-mode-decomposition]]
+- **界面捕捉 / Level-set**: [[2026-12-26-arXiv-2612.40772-3D-LevelSet-Stress-Coupled-Silicon-Oxidation]]、[[2026-10-30-DAVOF-dual-area-volume-of-fluid-interface-normal]]（VOF 闭式法向/位置）
+- **域分解**: [[2026-12-26-arXiv-2612.40828-DGDD-ROM-Elastic-Lattice-Accelerated-Modeling]]、[[2026-10-30-differentiable-Schwarz-solver-agentic-AI-inverse]]、[[2026-10-17_arXiv-2610.20621_XPINN-Domain-Decomposition-Shock-Burgers]]
 - [[2026-11-08-arXiv-2611.07999-Hypocoercivity-for-a-thermostatted-Boltzmann-equation]] — 谱隙上下界 + 亚 hypoelliptic 退化区；数值耗散安全阈值
 - [[2026-11-07-arXiv-2611.08429-Stokes-preconditioning-Radau-IIA-weighted-DG]] — FOV 等价预条件；Radau IIA 权重表；$C_r$ 特征值表
 - [[2026-11-07-arXiv-2611.08402-hybrid-PIC-preconditioned-quasi-Newton]] — Hall-MHD 预条件子移植 + 解析质量矩阵（4 值/节点）
@@ -618,6 +654,8 @@ eq0.25$ 有**体不稳定性**；**非线性方案 Neumann 边界本质不稳定
 - **图神经网络**: [[2026-10-30-arXiv-2610.37986-coarse-mesh-gnn-sparse-observables-unsteady-flows]]
 
 ### 多相流
+- [[2026-12-26-arXiv-2612.40772-3D-LevelSet-Stress-Coupled-Silicon-Oxidation]] — 应力耦合相变（氧化层 Maxwell 流体），压缩降低速率与扩散
+- [[2026-12-26-arXiv-2612.41319-Rheo-Optical-Complex-Fluids-Interrogation]] — 锥台均质化消除颗粒迁移污染；明场/双折射双模式
 - [[2026-11-08-arXiv-2611.07458-Physics-informed-latent-conditional-flow-matching-for-generative-modeling-of-gra]] — 物理约束潜空间流匹配（颗粒流生成模型）
 - [[2026-11-07-arXiv-2611.06882-odd-capillarity-CHNS]] — 宇称奇毛细应力、粗化停滞、超均匀
 - [[2026-11-05-arXiv-2611.06464-microdroplet-uncertainty-inverse-design]] — VOF + 不确定性引导逆设计
@@ -628,6 +666,7 @@ eq0.25$ 有**体不稳定性**；**非线性方案 Neumann 边界本质不稳定
 - [[2026-10-30-arXiv-2610.38011-optimal-seed-spontaneous-splitting-turbulent-puffs]] — 湍流团裂解
 
 ### 湍流
+- [[2026-12-26-arXiv-2612.41444-Nonlinearity-Induced-Active-Cooling]] — **非线性打破 FDT**：活性介质中"温度"不再是被动观测量；开关 = 固定结构**打破平移对称性** → 位置相关阻力 → 涨落重塑浴 bath 构型 → 自主活性冷却
 - [[2026-11-08-arXiv-2611.07910-Inertial-sub-range-detection-and-characterization-for-ground-layer-turbulence-at]] — 地面层湍流惯性子区分离（scintillometer + 超声风速塔）
 - [[2026-11-07-arXiv-2611.07582-BKAN-Bayesian-Reynolds-stress]] — 可解释 + 可信不确定度的 RANS 闭合（BKAN）
 - [[2026-11-05-arXiv-2611.06825-propeller-HIT-interscale-energy]] — KHM 逐尺度分析、纯正向级联、Tennekes 谱
@@ -644,6 +683,7 @@ eq0.25$ 有**体不稳定性**；**非线性方案 Neumann 边界本质不稳定
 
 ## 每日报告
 
+- [[daily-search-report-2026-12-26]] — **5 篇**（🔴 **真实 24 h 窗口产出 0**：arXiv 周末空窗 + 12-24 批次已被 12-25 轮完整覆盖 → 主分类零新增）；**新增价值来自跨分类扩展**（扫 12 分类月度列表页 → 5 条流体相关）；**离散格式应为降阶服务**（FE 的 $C^0$ 让 ROM 投影破坏稀疏分块，**DG 分块对角免疫**）/ **涨落估计量**（单轨迹定全部弹性常数，对给定势精确 ⇒ MLIP 验证的干净标尺，且 CFD 侧可从单条 DNS 轨迹读出全部二阶统计量）/ **非线性打破 FDT**（活性冷却的开关是"固定结构打破平移对称性"）/ **用几何消除系统误差**（锥台均质化避免样品突变）；**检索路径新发现**：**月度列表页 `list/<cat>/2026-12?show=2000` 是更优的覆盖度核验通道**（API 限流时仍正常）/ **RSS 周末为空**（源含 skipDays）/ **`submittedDate:` 过滤语法无效**（静默返回 0 条）
 - [[2026-12-16-daily-search-report]] — **9 篇**（批次 Tue 15 Dec 2026）；**EARSM 冲击工业标准**（Wallin-Johansson CAM + Hellsten NLBSL/NLBSL-V2，成本与 SA/SST 同级，NLBSL-V2 的可压缩性修正决定激波位置精度）/ **Squire 定理边界**（孔弹壁失效，但二维扰动仍最危险；渗透率降模态阈值两个数量级却几乎不影响非模态 lift-up）/ **纤维滑移 $\propto L^{2/3}$**（终将破坏小滑移 Re 假设）/ **模型结构误差 6.6σ**（1D→3D 使后验均值大移，窄后验≠结论稳健）/ **传导型 TO + 长度约束**（压降 −39%、材料 −26%，风洞实测偏差 6.8%）；**API 需 HTTPS**（HTTP 返回 301 → 空文件）；**API published 滞后，须同看 updated**
 - [[daily-search-report-2026-11-08]] — **9 篇**（批次 Fri 6 Nov 2026；周末 arXiv 空窗）；⚠️ **跨批次去重发现**：初筛 30 篇中 21 篇已在 11-06/11-07 入库，已全部删除；真正新增 = 恒温器 Boltzmann 谱隙（亚 hypoelliptic 区间）/ 投影分离多阶段 PINN（Re=10⁴ 误差 ~1%）/ 多保真投影 ROM / 物理信息流匹配颗粒流 / 深度条件化海洋垂向流速反演 / 卫星锋面检测 / 地面层湍流惯性子区 / 过压缩激波相图 / 随机 GL 亚临界区对数修正；**cs.FL 第 5 轮确认误标，建议移除；建议固化 dedup.py 去重逻辑**
 - [[daily-search-report-2026-11-07]] — 12 篇（周末批次空窗，处理 Thu 5 Nov 批次残余）；**BKAN 贝叶斯 KAN RANS 闭合** / 混合 PIC 物理预条件（**186×**）/ Stokes FOV 预条件（**Radau IIA 权重表**）/ 浅水毛细能量守恒 / 球面浅水半隐式 / Richards HVEM 质量守恒 / 6D Vlasov 物理量驱动秩自适应 / APTNN / SSP 定理；**cs.FL 第 4 轮确认误标，建议移除；建议加入 math.NA**
