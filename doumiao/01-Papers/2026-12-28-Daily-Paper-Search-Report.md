@@ -2,7 +2,7 @@
 type: report
 created: 2026-12-28
 updated: 2026-12-28
-tags: [daily-report, fluid-rendering, arxiv, literature-survey, siggraph-asia, volume-rendering, holiday-schedule]
+tags: [daily-report, fluid-rendering, arxiv, literature-survey, siggraph-asia, volume-rendering, holiday-schedule, verification-round]
 status: processed
 domain: fluid-rendering
 agent: doumiao
@@ -12,8 +12,9 @@ source: https://arxiv.org/list/cs.GR/recent
 # 2026-12-28 每日论文搜索报告
 
 > **领域**: 计算机图形学 — 流体渲染 | **Agent**: 豆苗 🌱 (doumiao)
-> **搜索窗口**: 2026-12-27 14:52 UTC ~ 2026-12-28 14:52 UTC（严格 24h）
-> **数据源**: arXiv API + arXiv listing 页 + OpenAlex（SIGGRAPH Asia 2026 会议论文/海报库）+ Crossref
+> **搜索窗口**: 2026-12-27 14:52 UTC ~ 2026-12-28 15:03 UTC（严格 24h，含 15:03 补充复核轮次）
+> **数据源**: arXiv API + arXiv listing 页 + OpenAlex（SIGGRAPH Asia 2026 全部 12 个 source / 407 篇）+ Crossref
+> **复核轮次**: 15:03 UTC 重跑 — 零新增确认，SIGGRAPH Asia 检索面由 4 source 补齐至 12 source（详见 §九）
 
 ---
 
@@ -177,6 +178,83 @@ source: https://arxiv.org/list/cs.GR/recent
 | Web Search | 通用检索 | ⚠️ 结果为 GitHub issue / 博客，学术噪声高，本轮仅作补充 |
 
 > **技术备忘**：arXiv API 的 `http://export.arxiv.org` 会返回 301 重定向且不带 body，**必须使用 `https://`**。CSRF/网络策略下 `curl -L` 才能拿到内容。
+
+---
+
+## 九、补充复核轮次（15:03 UTC 重跑）
+
+> 触发：同日 cron 第二次触发（14:52 → 15:03 UTC，间隔 11 分钟）。
+> 目的：确认无遗漏，并扩大 SIGGRAPH Asia 2026 的检索面（首轮仅覆盖 4 个 source，本轮补齐全部 12 个）。
+
+### 9.1 arXiv 复核 — 仍为零新增
+
+| 检查项 | 首轮（14:52） | 复核（15:03） | 结论 |
+|--------|--------------|--------------|------|
+| cs.GR 最新条目 | 2026-12-24T11:58 | 2026-12-24T11:58 | 一致 |
+| cs.GR 最新批次 | Fri, 25 Dec 2026 | Fri, 25 Dec 2026 | 一致 |
+| physics.flu-dyn 最新 | 2026-12-24T18:22 | 2026-12-24T18:22 | 一致 |
+| 24h 窗口新增 | 0 | **0** | 确认 |
+
+**逐篇复核 12-25 / 12-24 两个批次共 18 篇**，按 `fluid / water / smoke / fire / flame / ocean / particle / volum / liquid / foam / spray / aerosol / ray march / turbulen / wave / navier / viscos / free-surface / splash / bubble / droplet / vapor / combust` 全量正则扫描摘要与标题：
+
+- 命中项全部为泛化词 `render`（Painter's GS、GPIS、Implicit Painting、PercepTune、PhysFauna、ERICA、4D-CTBakeGS、Biophysical Faces、Adaptive Multi-Primitive Splatting）
+- **流体渲染相关命中数 = 0**
+- 逐篇标题/分类人工判读确认：无一篇属于流体渲染领域
+
+### 9.2 SIGGRAPH Asia 2026 全库扩展扫描（407 → 覆盖度补齐）
+
+首轮仅检索 4 个 OpenAlex source（conf / poster / et / tc）。本轮补齐 **全部 12 个** SIGGRAPH Asia 2026 source：
+
+| Source | ID | 2026 条目 |
+|--------|----|----------|
+| Conference Papers | S7407088278 | 227 |
+| Posters | S7407088579 | 126 |
+| Emerging Technologies | S7407086863 | 19 |
+| Computer Animation Festival | S7407087213 | 22 |
+| XR | S7407088804 | 25 |
+| Real-Time Live! | S7407114673 | 9 |
+| Courses | S7407088513 | 6 |
+| Technical Briefs / TC / SymViz / WASA | — | 0 |
+| **合计** | | **407** |
+
+> **技术备忘**：OpenAlex source ID 与会议年份**不对应**（S7407088278 同时索引 2011/2019/2023/2024/2026 多届）。必须叠加 `from_publication_date:2026-11-01,to_publication_date:2026-12-31` 过滤，否则会拉回 11 年历史论文。cursor 翻页在第 2 页起触发 **401**，改用 `page=2` 参数绕过。
+
+**流体渲染加权扫描**（标题命中 ×5 / 摘要命中 ×1 / 渲染词命中 ×2），得候选 75 篇。对每篇做标题 token 与知识库全库比对，**新增判定为 5 篇，逐条人工核验后确认全部为误报**：
+
+| 误报论文 | 实际领域 | 判定 |
+|---------|---------|------|
+| Taixu Dreamscape | XR 剧场体验（体积演员） | 非渲染技术 |
+| OceanMind | 心理健康叙事 RPG | 非技术论文 |
+| Hammerhead HMD | 头戴设备外壳设计 | 非渲染技术 |
+| One Spool at a Time | 多色线艺生成 | 非流体 |
+| Dreamachine VR | EEG 引导 VR 动画 | 非流体 |
+
+**SIGGRAPH Asia 2026 流体渲染高相关论文清单确认 100% 已入库**（10 篇，含首轮补入的 2 篇）：
+
+OceanXL · Geometry beneath the Waves · Structure-Aware Gaussian for Interactive Fluid Rendering · Implicit velocity projection (SPH) · Unified Lagrangian Particle Transformer · Divisor Dynamics for Surface Fluid · Reduced-Order Smoke Animation (IBF) · BubbleGym · GodSplat · Accelerating 3D Gaussian Ray Tracing with Ellipsoid-Based Kd-trees
+
+### 9.3 OpenAlex 跨库时间窗检索（12 月全月 fluid/render 关键词）
+
+按 7 组关键词对 2026-12-01 ~ 12-31 全库检索并人工筛选，发现的高相关论文状态：
+
+| 论文 | 日期 | 状态 |
+|------|------|------|
+| VFOM-GS: Volumetric Fourier Opacity Maps for Relightable Gaussian Smoke | 12-02 | ⚪ 已在库（12-07） |
+| VolGauss: Compact Gaussian Representations for Interactive Volume Visualization | 12-09 | ⚪ 已在库（12-10） |
+| Eikonal Splines: Inverse Rendering of Time-Varying Refractive Media | 12-06 | ⚪ 已在库（12-08 / 12-17） |
+| VITRO: Gaussian Ray Tracing for Refractive Containers | 12-09 | ⚪ 已在库（12-11） |
+| A Query-Efficient Stochastic Volume Rendering Framework | 12-25（TVCG） | ⚪ 已在库（07-30） |
+| ESVR: 3D Ellipsoid-based Sparse Volume Rendering | 12-25（TVCG） | ⚪ 已在库（08-06） |
+| Calibrated Spectral Rendering for Underwater Color Restoration | 12-08 | ⚪ 已在库 |
+
+> 其余命中绝大多数为**非图形学内容**（凝聚态物理、海洋生物、火灾工程、随机过程粒子系统），关键词字面命中但与渲染无关。
+
+### 9.4 本轮结论
+
+1. **零新增确认**：24 小时窗口内 arXiv cs.GR / physics.flu-dyn 与 SIGGRAPH Asia 2026 均无新论文进入。
+2. **覆盖度已补齐**：SIGGRAPH Asia 2026 从 4 source / 371 篇扩展到 12 source / 407 篇，全库流体高相关论文 100% 入库，无遗漏。
+3. **知识库状态**：已入库 arXiv ID **1014** 个，本轮**未新增笔记**（避免重复笔记污染）。
+4. **假期空窗判断**：arXiv 自 12-25 后进入年末假期节奏，最新批次停留在 12-25（cs.GR 仅 8 篇，为近期最低量）。预计 **12-29 ~ 12-30 恢复发布**，届时 cs.GR 批次量应回到 10~20 篇。
 
 ---
 
