@@ -191,6 +191,38 @@
 
 ---
 
+### 2026-12-28 (周一)
+
+> **批次说明**：12-28 为 arXiv 节后首个工作日，运行时尚无新公告批次（最新提交仍为 2026-12-24T18:59Z）。本轮为空窗回补，收录上一轮窗口边界遗漏的 12-24 批次尾部论文。
+
+| 日期 | 论文 | 核心标签 |
+|------|------|----------|
+| 2026-12-28 | [RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents](https://arxiv.org/abs/2612.41437) | Qwen3.8-27B纯在线RL, 13,890场景/7模拟器/5物理引擎/10本体, 平均80.0%(+60.1pp), LIBERO 89.0%, 零样本LIBERO-PRO 88.3%, 匹配GPT-6 Astra且快3.1×, DAGPO |
+| 2026-12-28 | [WAM Beats VLA on Most Tasks in a Controlled Comparison](https://arxiv.org/abs/2612.41454) | 受控对照, backbone/action expert/数据全对齐, 638M flow-matching, 114任务赢62平20, 扰动领先1.05→6.43→9.08pp, 视频监督+10.65~16.00pp且去掉后6/6转负 |
+| 2026-12-28 | [Finite Groups have no Nontrivial Periodic Automorphism Towers](https://arxiv.org/abs/2612.41408) | AI agent系统发现+产出完整Lean4形式化证明, 否定回答Simon Thomas, p-群初等阿贝尔秩不下降, 距离度量严格下降 |
+| 2026-12-28 | [Waterproof River: An AI Tutor for Waterproof](https://arxiv.org/abs/2612.41392) | ThEdu'25/'26, EPTCS460, 受控自然语言证明, 语法帮助/提示/自由NL→语法翻译/讲义问答, 任务切窄到可验证子任务 |
+| 2026-12-28 | [Improved Analysis of Stein Variational Gradient Descent](https://arxiv.org/abs/2612.41400) | ICLR2027, mean-field与finite-particle双设定, 更弱假设, 旧保证甚至覆盖不了高斯混合, 收敛速率优于既有 |
+| 2026-12-28 | [Learning to Trade Efficiently with Financial World Models](https://arxiv.org/abs/2612.41421) | LeJEPA-WM, 预测冻结市场表征, 最优算力分配理论, 十年回测样本外夏普优于直接监督与收益预测, 算力更省 |
+
+---
+
+## 本期主题归纳（2026-12-28）
+
+| 主题 | 论文数 | 代表工作 |
+|------|--------|---------|
+| **VLM + 在线 RL 的机器人通用体规模化** | 1 | RUA-R1 |
+| **受控对照实验与消融归因** | 1 | WAM Beats VLA |
+| **AI agent 作为数学发现主体（自带形式化验证）** | 1 | Finite Groups Automorphism Towers |
+| **LLM 在受约束垂直场景的落地** | 1 | Waterproof River |
+| **理论假设过强导致结论覆盖不足** | 1 | Improved SVGD Analysis |
+| **预测式与策略式学习的算力分配** | 1 | LeJEPA-WM |
+
+**一句话总结**：这期最强的信号是「**泛化的来源正在从『更好的模型』转向『更好的数据分布与更干净的对照』**」——RUA-R1 证明跨模拟器多样性在足够交互预算下能把物理泛化做成复利收益（固定域均匀训练反而平台期），WAM-vs-VLA 用完全对齐的受控设置证明视频生成式 backbone 的优势会随数据量扩大（示教翻倍时 60.25%→64.92% 而 VLM 反降 57.25%→51.50%），而一篇群论论文则展示了 agent 独立完成「发现 + Lean 形式化证明」闭环的新能力形态。
+
+*最后更新: 2026-12-28*
+
+---
+
 ## 本期主题归纳（2026-12-10）
 
 | 主题 | 论文数 | 代表工作 |
