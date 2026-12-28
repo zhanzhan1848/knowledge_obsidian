@@ -1,7 +1,7 @@
 ---
 type: moc
 created: 2026-10-21
-updated: 2026-12-23
+updated: 2026-12-28
 agent: doumiao
 domain: fluid-rendering
 ---
@@ -9,7 +9,7 @@ domain: fluid-rendering
 # 🌊 豆苗 MOC — 计算机图形学流体渲染
 
 > 领域：**体积渲染 / 粒子渲染 / 表面渲染 / 烟雾火焰**
-> 更新：2026-12-23
+> 更新：2026-12-28
 
 ## 🎯 三条技术路线总览
 
@@ -169,6 +169,10 @@ domain: fluid-rendering
 
 ### 🌊 体积渲染 / 神经表示
 
+- [[2026-12-28-Kim-Ihm-Ellipsoid-KdTree-3DGS-RayTracing]] — ⭐⭐⭐⭐ **12-28 期新增，直指体积渲染「真正瓶颈是排序而非遍历」**（SIGGRAPH Asia 2026 Poster, Kim & Ihm, DOI 10.1145/3829333.3847910, 开放 PDF）：⭐⭐ **核心洞见 —— BVH 之所以主流是因为能直接吃 GPU 硬件光追单元（RTU），但体积渲染要求沿射线交点「严格按深度排序」→ BVH 天然做不到 → 排序成瓶颈**；⭐⭐ **解法：椭球基 kd-tree** —— 椭球形状与高斯基元天然匹配，**kd-tree 的空间序 = 沿射线的深度序** → 交点**天然按序枚举** → 支持**提前射线终止**（early ray termination）而无需穷尽遍历；⭐⭐⭐ **移动端关键**：**不依赖硬件 RTU** → 可在资源受限移动平台高效并行实现（VR/移动端实时体积流体的实用路径）；🎯 **对流体的直接价值**：浓密烟雾透射率 $T(x)$ 指数衰减，**有效贡献深度通常只占射线很短一段** → 提前终止可把光线步进次数降约一个数量级；⚠️ **3 页 Poster 信息量有限**（缺加速倍数/内存代价/移动端实测帧率，需查 PDF）；⚠️ **最大工程难点**：动态流体每帧变形的高斯 → **kd-tree 需动态重建**；⚠️ 椭球求交比 AABB/球形更贵，可能抵消部分收益；桌面 GPU + BVH + RTU 下未必占优
+
+- [[2026-12-28-Hahlbohm-EViL-Tomographic-Error-Volume-3DGS]] — ⭐⭐⭐⭐ **12-28 期新增，把 CT 断层扫描思路引入 3DGS 致密化**（arXiv 2612.39566, Hahlbohm/Franke/Radl/Rückert/Weyrich/Eisemann/Magnor, 12-23）：⭐⭐ **核心洞见 —— 误差图只知道「这条像素错了」，不告诉「错在射线多深」；这正是 CT 解决 X 射线投影深度歧义的同一个问题** → EViL 每轮迭代用**逐像素训练损失拟合 3D 误差体**，再按「**误差体投影到该高斯的误差 + 位置梯度**」双信号决定高斯分裂/克隆位置；⭐⭐ **配套 Lagrangian-CT 框架三大件**：**椭球基元精确射线积分**（非近似）+ **免排序 tile-based 可微渲染器**（正对本文上面 kd-tree 论文指出的「排序瓶颈」）+ **真实扫描仪物理合理探测器模型**；⭐⭐ **结果**：同基元预算下优于 3DGS-MCMC 与逐像素误差感知致密化；合成稀疏视角约 **2 min/体积**；真实扫描比 NeAT **>1 dB**（稀疏视角）、训练时间 **1/4**、有限角度持平；🎯 **对流体渲染的迁移价值**：误差体 = 沿深度的**密度误差分布**，可直接指导**体积步进的采样密度分配** —— 烟雾「表面」是密度场等值面，其深度分布本就多解，**深度歧义是体积渲染的原生问题**；⚠️ 框架面向表面重建而非流体，迁移需重新定义「误差体在密度场上的投影语义」；⚠️ CT 反演作为中间表示是否划算取决于开销 vs 收益，**实时帧预算不友好**；与 [[2026-12-28-Kim-Ihm-Ellipsoid-KdTree-3DGS-RayTracing]] **正交且可叠加**（一个管「预算花在哪」，一个管「遍历多快」）
+
 - [[2026-12-23-Liu-Gong-Tang-He-Xing-Chen-Ni-Chu-World-Before-Pixels-Agentic-Physical-Simulation]] — ⭐⭐⭐⭐⭐ **12-23 期旗舰，「仿真 → 几何先验 → 生成」范式（59 页 / 31 图 / 24 表，cs.GR+cs.AI）**：**Agent 闭环构建 → 仿真 → VLM 审查 → 验证编辑 → 重执行**的显式物理世界；仿真产生**刚体接触 / 形变 / 流体运动**，rollout 接受后从仿真序列渲染出**已验证的 depth / contour / material 几何先验**作为预训练视频模型的条件；⭐⭐⭐ **核心洞见：把流体从「渲染目标」降维为「生成条件」** —— 物理仿真只负责保证动态合理性，外观交给生成模型 ⇒ **绕开实时流体渲染的算力墙**；⭐⭐ **无需额外训练**，全部增益来自 agent 构建的显式世界；⭐ 与 [[2026-12-23-Lavacot-Xu-Kong-CardioFlowGen-Physics-Informed-Diffusion-Cardiovascular-Flow]] 路径不同但内核一致（**用物理约束在推理时引导生成模型**）⇒ 共同印证「物理引导生成」正成为本领域新主线；⚠️ 59 页工程量巨大、agent 审查有延迟与 token 成本、真流体（湍流/破碎浪花/多相）难完整建模
 - [[2026-12-23-Li-Wang-Wu-Gao-Liu-Cai-VLTF-Learning-Transfer-Functions-Volumes-Language]] — ⭐⭐⭐⭐ **12-23 期新增，TF 设计自动化（条件扩散 + B-spline）**：**传递函数（TF）**决定直接体渲染中哪些结构可见；手工调 TF 需在目标可见性/上下文/遮挡间反复调整 → agentic 方案虽自动化但需**反复渲染 + VLM 调用**（高延迟高 token）⇒ 本文用**条件扩散模型**直接从体数据 + 自然语言意图生成 TF；⭐⭐ **条件**：空间 + 直方图 + 语言特征 → 联合生成紧凑 **B-spline 系数** → 连续 opacity TF；⭐⭐ **Histogram-Coefficient Alignment**：把每个系数与其基底支撑集上的直方图统计量关联 ⇒ **体内容 ↔ 标量域参数的显式联系**；⭐⭐ **性能：0.453 s/task（单 A100，无在线 LLM 调用）** —— 相对 agentic 迭代是数量级提升；🎯 **对流体渲染的迁移价值**：烟雾/火焰的标量场可视化不再需要手工调阈值，改用自然语言描述「突出上升的热羽流」；⚠️ B-spline 表达力有限，激波面等极端非线性映射可能不足
 - [[2026-12-20-Lan-Zheng-Wang-Xu-Wang-Huo-Structure-Aware-Gaussian-Interactive-Fluid-Rendering]] — ⭐⭐⭐⭐⭐ **12-20 期新增，本轮旗舰（SA2026 Conference Paper, DOI 10.1145/3829340.3842255, CC BY；浙大 CAD&CG + NVIDIA）**：**用「结构感知高斯」替代 Marching Cubes 做实时粒子流体表面重建，并把泡沫作为「学习到的属性」挂在同一套高斯基元上**；⭐⭐ **泡沫设计（最可迁移）**：局部粒子描述子 → 提取**结构特征** → 生成高斯基元刻画底层流体表面（表面质量**可比 Marching Cubes**）；高斯携带 **learned foam attributes** → 泡沫粒子**随机生成** → **被底层流场平流** → **屏幕空间外观模型**渲染；⭐⭐ **关键点**：泡沫与流体表面**共用同一套 surface-aware Gaussian** ⇒ 天然**几何对齐 + 时间连贯**；⭐ **工程优势**：**无需 per-scene 优化**即可泛化到未见场景（交互式落地前提）；⭐ 与 [[2026-11-05-Zhang-Cai-Huang-Ren-GauSmoke-Hybrid-Physics-Optical-Gaussian-Splatting]]（稀疏视角**重建**）/ [[2026-11-05-Tao-Chen-Chu-LagrangianSplats-Divergence-Free-Transport]]（构造性无散）形成**第三条路线：实时表面生成**
@@ -239,6 +243,8 @@ domain: fluid-rendering
 ---
 
 ## 📊 每日报告
+
+- [[2026-12-28-Daily-Paper-Search-Report]] — ⭐⭐⭐ **本轮主发现：体积渲染的真正瓶颈是「排序」而非「遍历」**；⚠️ **严格 24h 窗口（12-27 14:52~12-28 14:52）arXiv cs.GR 零新增** —— **三重交叉验证确认年末假期发布节奏**（API `cat:cs.GR` 降序最新仍为 12-24 11:58Z + `/list/cs.GR/recent` 批次头止于 `Fri, 25 Dec 2026` + 16 组关键词定向检索全 0）；⭐⭐ **检索重心转向 SIGGRAPH Asia 2026 全库**（会议论文 227 + 海报 126 + ET 19 = 372 篇经 OpenAlex 索引，关键词加权扫描），高相关论文**此前已全部入库**，本轮仅补最后 2 篇；**入库 2 篇**：① ⭐⭐⭐⭐ **椭球 kd-tree 加速 3DGS 光追**（**BVH 无法按深度有序枚举交点 → 排序成瓶颈**；椭球 kd-tree **天然有序** → 支持提前射线终止 + **不依赖硬件 RTU**（移动端路径））② ⭐⭐⭐⭐ **EViL**（**CT 断层扫描思路 → 3D 误差体在环重建 → 深度感知的高斯致密化**；配套 Lagrangian-CT：椭球精确射线积分 + **免排序可微渲染器** + 真实探测器模型；合成稀疏视角 2 min/体积、比 NeAT >1 dB、训练时间 1/4）；⭐⭐ **两条论文形成完整闭环 —— 一个解决「预算花在哪」，一个解决「遍历多快」，且 EViL 的免排序渲染器与 kd-tree 的排序洞察同源**；⭐ **横向洞察：SA2026 流体工作呈「学习化 + 降阶化」双主线** —— Transformer 统一粒子动力学 / 神经场统一几何处理 / POD 降阶烟雾，硬求解器（SPH / Brinkman / 涡动力学）仍作可解释性骨架；🔧 **检索源可用性**：`export.arxiv.org` **必须 HTTPS**（HTTP 301 且 body 为空 → 0 结果假阴性）；OpenAlex `primary_location.source.id` 需**配合 `from_publication_date`** 否则 `locations.source.id` 会返回全部历史论文（2.6M 条）；**Crossref 按 `query.container-title` 检索 SIGGRAPH 会返回混杂结果，不宜采信**；⭐ **去重**：`dedup.py` 全库 **1013 个 arXiv ID** 比对，SIGGRAPH Asia 2026 库已基本吃透
 
 - [[2026-12-23-Daily-Research-Summary]] — ⭐⭐⭐⭐ **本轮主发现：「物理引导生成」正成为本领域新主线**：⚠️ **严格 24h 窗口（12-22 14:19~12-23 14:19）arXiv cs.GR 仅 4 篇新投稿**（12-22 18:58Z 最后一批），**仅 1 篇流体相关**；⭐⭐ **采用「24h 严格窗口 + 7 天回溯去重补全」双轨策略**（回溯部分比对全库 arXiv ID 集合，跳过 6 篇已入库）；**入库 8 篇**：① ⭐⭐⭐⭐⭐ **World Before Pixels**（仿真→几何先验→生成，把流体降维为生成条件）② ⭐⭐⭐⭐ **Getting out of the water**（7 个经典概念 + 全解析实时水面模型，**CPU 可算**）③ ⭐⭐⭐ **幂律液滴 LBM**（**We 数 = 飞溅破碎尺度的艺术旋钮**）④ ⭐⭐⭐⭐ **VLTF**（语言→TF，**0.453 s/task**）⑤ ⭐⭐⭐ **CardioFlowGen**（**推理时物理约束引导扩散**）⑥ ⭐⭐⭐ **演化 ML 流场重建**（**演化基底**解决物理外推区退化 → 可作"少量控制点→全局自洽流场"实时生成器）⑦ ⭐⭐⭐ **VOF 工作流体液滴撞击**（**归一化冲击压强后所有流体对塌缩到撞击马赫数的单一函数**）⑧ ⭐⭐⭐ **BioSET**（TB 级多体数据交互分析 + VLM 自动标注）；⭐ **SIGGRAPH Asia 2026 全量 227 篇已扫**（OpenAlex `S7407088278`），流体直接相关仅 1 篇（**Unified Simulation of Lagrangian Particle Dynamics via Transformer**，已于前次入库）；⭐⭐ **本期最重要的横向洞察 —— 两条独立路径得出同一结论**：World Before Pixels（仿真给几何先验）与 CardioFlowGen（推理时注入物理约束）都主张 **把物理从「必须实时求解的渲染目标」降维为「生成模型的约束/条件」** ⇒ **实时流体渲染的算力压力可能不再是唯一解**，离线仿真 + 生成式外观是可行替代路线；⭐⭐ **同时本期出现反向信号**：Reali 的**全解析势流模型**在神经/扩散方法泛滥的当下依然不可替代 —— 低成本解析模型对实时渲染的价值没有下降；⭐ **检索源可用性**：`export.arxiv.org` HTTP 端点 301（须 HTTPS）；多组 API 检索需 `sleep 2–3` 间隔；`id_list` 须追加 `&max_results=N`（否则静默返回 0 条）
 
