@@ -223,6 +223,45 @@
 
 ---
 
+### 2026-12-29 (周二)
+
+> **批次说明**：arXiv 最新公告批次已推进至 **2026-12-28T18:59Z**（12-28 14:31 UTC 那轮运行时尚未发布，本轮为该批次首次完整采集）。跨 9 个分类交叉校验最新 `published` 一致落在 12-28 17:36–18:59 UTC 区间。窗口起点取上一轮实际入库的最后一条 submittedDate（2026-12-24T18:59:57Z）而非「前一天当前时刻」，避免批次尾部漏采。
+> **采集通道**：arXiv API **HTTPS** 端点（明文 `http://` 已失效且**静默返回空 body**，比报错更危险）；RSS 连续两轮返回空 channel，继续以 API 单通道 + 多分类交叉验证替代。
+
+| 日期 | 论文 | 核心标签 |
+|------|------|----------|
+| 2026-12-29 | [Where Cross-Modal Reasoning Distillation Hurts, and How to Undo It](https://arxiv.org/abs/2612.44510) | ICLR2027, 先修两个评测工具(答案抽取器漏简洁模型/幻觉匹配器低报), 修复后五benchmark收益为零而代价全额支付, 代价三段=未表态/幻觉是长度代价/感知因teacher看不见, behavior-preserving interpolation零训练回补 |
+| 2026-12-29 | [Beyond Benchmark Scores: A Paired Audit of Acceptance and Correctness After Fine-Tuning SLMs](https://arxiv.org/abs/2612.45380) | PACA, Gemma2-2B GSM8K SFT后联合成功率+9.11pp但抽取准确率−10.89pp, 涨幅中acceptance+38.37点vs accuracy+7.84点, accepted errors+23.17点, **打乱标签后acceptance涨幅保留而accuracy涨幅消失**(格式假象), 换更长生成上限使合并准确率由正转负 |
+| 2026-12-29 | [Validator Acceptance Alone Does Not Establish Behavioral Fidelity](https://arxiv.org/abs/2612.44534) | 预注册, 6,641配对/3 validator/480对参考集, RMSD差异全部落在预注册5pp等价区间(+0.8[-1.2,2.7]/-2.0[-4.3,0.4]/+0.3[-1.3,1.9]pp), accepted不比rejected更接近参考, post hoc的3pp优势是生成器-prompt混杂假象, 换参考基准令估计差异反号且安全提示效应变7.0pp |
+| 2026-12-29 | [Bounding Token Divergence to Unlock Stable RL for LLMs](https://arxiv.org/abs/2612.42394) | KPop, 推理/训练双引擎共享权重但浮点非确定性+随机expert路由造成importance-sampling污染(MoE尤甚), IcePop常数ratio窗口过度掩蔽低概率token(softmax配分函数衰减高频扰动而罕见token被不成比例暴露), **对称binary KL自动低概率放宽高概率收紧匹配异方差噪声**, 保留更多罕见token梯度信号 |
+| 2026-12-29 | [SHED: Decoupling Parametric Knowledge from Agentic Capabilities in LLMs](https://arxiv.org/abs/2612.43735) | 四稀疏MoE探针+干预, 事实回忆与交互执行在路由expert上部分解离但开卷阅读与QA共享expert且长prompt淹没短动作, training-free按后归一化位移打分+特异性加权, 50%剪枝下闭卷<40%而开卷>89%/交互88%, 8K并发KV容量翻倍, 62.5%剪枝领先基线4.0-6.5pp, 无需重训迁移diffusion与Mamba-2 MoE |
+| 2026-12-29 | [LoopIn: Closed-Loop Latent Reasoning with Frozen LLMs](https://arxiv.org/abs/2612.42720) | 模块化潜推理的两难(in-model改权重 vs open-loop让LLM沉默), 冻结LLM只编码prompt一次后每轮回传hidden-state反馈给轻量reasoner做有界多轮更新, 仅reasoner受训(SFT+GRPO经冻结LLM无中间监督), Pass@1最高+3.5/Pass@4+7.7(域外+11.2), 延迟token省27%+且KV恒定, **去掉反馈掉最多7.6 Pass@1点** |
+| 2026-12-29 | [Position Without Positional Embeddings: A Directional Mechanism in NoPE Transformers](https://arxiv.org/abs/2612.41896) | NeurIPS2026, 推翻「因果注意力产生位置相关方差信号」(忽略LayerNorm移除per-token尺度), **位置编码在共享BOS token的注意力权重上**: 第1层写入BOS方向+MLP与后继LN使BOS投影近乎恒定, 第2层每token对分母贡献近似相同故BOS份额随位置单调降至 **w=k/(k+i)**, 投影回BOS方向供下游读取, 三模型测量+干预验证且与训练目标无关 |
+| 2026-12-29 | [Video LLMs Can Read a Wall Clock but Cannot Run a Stopwatch](https://arxiv.org/abs/2612.44445) | 九个开源VideoLLM(2B-27B), **能读钟表不能跑秒表**: 总时长E_t=0.91-1.02/中点0.79-0.97但区间宽度仅0.17-0.46, 27B规模/重标注/真实2×慢动作/8K思考下均失败而**纯文本时间线消失(E_t≥0.94)**, 病因=多模态时长先验与非局部化长度线索覆盖事件跨度时间戳, Counterfactual Temporal SFT(全局+背景拼接速度反事实+边界算术监督)把弹性提至0.28-0.52(p<0.001)且不损伤通用benchmark |
+
+---
+
+## 本期主题归纳（2026-12-29）
+
+| 主题 | 论文数 | 代表工作 |
+|------|--------|---------|
+| **代理指标 vs 目标性质的系统性偏差（本期主线）** | 3 | PACA · Validator Acceptance Audit · Cross-Modal Reasoning Distillation |
+| **模型内部能力的解耦（知识 / 行动 / 记忆）** | 2 | SHED · MemOrch |
+| **权重空间与训练过程的非传统干预** | 2 | Agentic Weight Programming · Cumulative Fisher Protection |
+| **潜变量推理与推理成本** | 2 | LoopIn · d3LLM-v2 |
+| **RL 训练稳定性与重要性采样** | 2 | KPop · Checkpoint Jitter |
+| **机制可解释性（位置 / 时序 / 涌现）** | 3 | NoPE BOS方向机制 · Video LLM时长先验 · Emergent Computational Compatibility |
+| **KV 缓存与长上下文效率** | 3 | SourceKV · DSparse · 稀疏激活 |
+| **agent 测试与工作流自动优化** | 2 | AgentGo · AFORTS |
+| **多语言事实性与推理增益** | 1 | Indic reasoning (+15.7pp vs 英文+6.4pp) |
+| **架构 upcycling 与 MoE 效率** | 2 | YuLan-Hybrid · SHED 跨架构迁移 |
+
+**一句话总结**：这期最强的信号是「**你现在测的那个分数，可能和你以为在测的东西不是一回事**」——PACA 证明 SFT 的 acceptance 涨幅（38.37 点）可以是纯格式假象（打乱标签后仍在，而 accuracy 涨幅消失），合成基准审计证明 validator 通过率**不构成行为保真度证据**（三个 validator 的差异全部落在预注册等价区间内，且换参考基准就反号），跨模态蒸馏论文则先修好两个评测工具再下结论——**修复后五个 benchmark 的收益为零，而代价全额支付**；与之并行的是三条硬骨头（MoE 的 RLVR 重要性采样被常数 ratio 窗口系统性掩蔽罕见 token、稀疏 MoE 的知识与 agent 能力可分离部署、NoPE 的位置信息藏在 BOS 注意力权重的 `k/(k+i)` 里）。
+
+*最后更新: 2026-12-29*
+
+---
+
 ## 本期主题归纳（2026-12-10）
 
 | 主题 | 论文数 | 代表工作 |
