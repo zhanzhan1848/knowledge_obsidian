@@ -186,12 +186,33 @@
           "volume rendering"
         ],
         "sources": [
-          "arxiv"
+          "arxiv",
+          "ieeevis",
+          "tvcg"
         ],
         "arxiv_categories": [
-          "cs.GR"
+          "cs.GR",
+          "cs.CV",
+          "cs.CE",
+          "cs.DS"
         ],
-        "schedule": "0 22 * * *"
+        "conferences": [
+          "IEEE VIS",
+          "SIGGRAPH",
+          "SIGGRAPH Asia",
+          "Eurographics",
+          "EGSR",
+          "HPG",
+          "I3D"
+        ],
+        "schedule": "0 22 * * *",
+        "monitor_nodes": [
+          {"date": "2027-01-28", "event": "SIGGRAPH 2027 paper deadline", "note": "复查在途投稿 arXiv comment 是否回填 venue"},
+          {"date": "2027-02-24", "event": "Eurographics 2027 camera-ready 落地窗口", "note": "专项检索 7-10 天窗口, DOI 前缀 10.2312/eg*"},
+          {"date": "2027-04-05", "event": "SIGGRAPH 2027 decisions announced", "note": "SIG2027 录用清单首现"},
+          {"date": "2027-07-23", "event": "SIGGRAPH 2027 论文集发布", "note": "完整 SIG2027 流体 session"}
+        ],
+        "note": "IEEE VIS / TVCG 于 2027-01-02 轮次加入检索面 —— 主题标签为 visualization/VA 而非 rendering，但正是『数值场→语义→视觉表达』问题的主场；检索入口: ieeevis.org/year/<YYYY>/info/program/papers_list/ + OpenAlex source 过滤 + DOI 前缀 10.1109/TVCG.*；建议每 10-14 轮做一次回溯扫描（按 DOI 前缀全量比对）以捕获『已发表但检索面未覆盖』的论文"
       },
       "directories": {
         "root": "doumiao",
